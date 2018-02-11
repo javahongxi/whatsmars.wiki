@@ -5,7 +5,7 @@
 - 熟悉微服务架构，研究过相关框架如Dubbo的源码，了解Spring Cloud
 - 熟悉Redis应用场景，了解其原理
 - 熟悉消息中间件应用场景，了解RocketMQ
-- 熟练使用MySQL,MongoDB等数据库进行应用开发
+- 熟练使用MySQL,MongoDB等数据库和MyBatis等持久层框架进行应用开发
 - 熟练使用eclipse/idea,maven,gradle,git,jenkins等工具
 
 ---
