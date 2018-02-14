@@ -6,9 +6,9 @@
 - 熟悉Redis应用场景，了解其原理
 - 熟悉消息中间件应用场景，了解RocketMQ
 - 熟练使用MySQL,MongoDB等数据库和MyBatis等持久层框架进行应用开发
-- 熟练使用eclipse/idea,maven,gradle,git,jenkins等工具
+- 熟练使用eclipse/idea,maven/gradle,git/svn,jenkins等工具
 
 ---
-**My GitHub**: https://github.com/javahongxi
+**My GitHub Project**: https://github.com/javahongxi/whatsmars
 
 
