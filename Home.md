@@ -9,6 +9,6 @@
 - 熟练使用eclipse/idea,maven/gradle,git/svn,jenkins等工具
 
 ---
-**My GitHub Project**: https://github.com/javahongxi/whatsmars
+**我的GitHub项目**: https://github.com/javahongxi/whatsmars
 
 
