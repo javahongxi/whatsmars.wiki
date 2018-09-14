@@ -1,1 +1,0 @@
-![dubbo](http://dubbo.apache.org/docs/zh-cn/dev/sources/images/dubbo-framework.jpg)
