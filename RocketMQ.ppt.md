@@ -1,1 +1,1 @@
-[Apache RocketMQ 介绍.ppt](https://drive.wps.cn/view/l/sdsh269)
+[Apache RocketMQ 介绍.ppt](https://pan.baidu.com/s/1CctGYop1tZXfK9ic9I1pUA)
