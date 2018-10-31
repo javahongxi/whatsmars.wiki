@@ -1,7 +1,7 @@
 [Apache RocketMQ 介绍.ppt](https://pan.baidu.com/s/1mLtjhgGeTJZu6dfnVp5LmQ)
 
 ### 架构
-![RMQ](RMQ.png)
+![RMQ](https://github.com/javahongxi/whatsmars/blob/master/whatsmars-mq/whatsmars-mq-rocketmq/RMQ.png)
 
 ### User Guide
 - NameServer可以部署多个，相互之间独立，其他角色同时向多个NameServer机器上报状态信息，从而达到热备份的目的。
