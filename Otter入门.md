@@ -2,7 +2,7 @@
 
 ### mysql主备复制实现
 
-[![img](https://camo.githubusercontent.com/eec1605862fe9e9989b97dd24f28a4bc5d7debec/687474703a2f2f646c2e69746579652e636f6d2f75706c6f61642f6174746163686d656e742f303038302f333038362f34363863316131342d653761642d333239302d396433642d3434616335303161373232372e6a7067)](https://camo.githubusercontent.com/eec1605862fe9e9989b97dd24f28a4bc5d7debec/687474703a2f2f646c2e69746579652e636f6d2f75706c6f61642f6174746163686d656e742f303038302f333038362f34363863316131342d653761642d333239302d396433642d3434616335303161373232372e6a7067)
+![img](https://img-blog.csdn.net/20180831210145413?watermark/2/text/aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3hpYW95dV9CRA==/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70)
 
 从上层来看，复制分成三步：
 
@@ -16,7 +16,7 @@
 
 ### canal的工作原理：
 
-[![img](https://camo.githubusercontent.com/46c626b4cde399db43b2634a7911a04aecf273a0/687474703a2f2f646c2e69746579652e636f6d2f75706c6f61642f6174746163686d656e742f303038302f333130372f63383762363762612d333934632d333038362d393537372d3964623035626530346339352e6a7067)](https://camo.githubusercontent.com/46c626b4cde399db43b2634a7911a04aecf273a0/687474703a2f2f646c2e69746579652e636f6d2f75706c6f61642f6174746163686d656e742f303038302f333130372f63383762363762612d333934632d333038362d393537372d3964623035626530346339352e6a7067)
+![img](https://img-blog.csdn.net/20180831210335577?watermark/2/text/aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3hpYW95dV9CRA==/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70)
 
 原理相对比较简单：
 
@@ -61,25 +61,25 @@
 
 原理描述：
 
-\1. 基于Canal开源产品，获取数据库增量日志数据。 什么是Canal, 请[点击](https://github.com/alibaba/canal)
+1. 基于Canal开源产品，获取数据库增量日志数据。 什么是Canal, 请[点击](https://github.com/alibaba/canal)
 
-\2. 典型管理系统架构，manager(web管理)+node(工作节点)
+2. 典型管理系统架构，manager(web管理)+node(工作节点)
 
 ​    a. manager运行时推送同步配置到node节点
 
 ​    b. node节点将同步状态反馈到manager上
 
-\3. 基于zookeeper，解决分布式状态调度的，允许多node节点之间协同工作.
+3. 基于zookeeper，解决分布式状态调度的，允许多node节点之间协同工作.
 
 
 
 ### otter能解决什么？
 
-\1. 异构库同步
+1. 异构库同步
 
 ​    a. mysql -> mysql/oracle. (目前开源版本只支持mysql增量，目标库可以是mysql或者oracle，取决于canal的功能)
 
-\2. 单机房同步 (数据库之间RTT < 1ms)
+2. 单机房同步 (数据库之间RTT < 1ms)
 
 ​    a. 数据库版本升级
 
@@ -87,17 +87,17 @@
 
 ​    c. 异步二级索引
 
-\3. 异地机房同步 (比如阿里巴巴国际站就是杭州和美国机房的数据库同步，RTT > 200ms，**亮点**)
+3. 异地机房同步 (比如阿里巴巴国际站就是杭州和美国机房的数据库同步，RTT > 200ms，**亮点**)
 
 ​    a. 机房容灾
 
-\4. 双向同步
+4. 双向同步
 
 ​    a. 避免回环算法 (通用的解决方案，支持大部分关系型数据库)
 
 ​    b. 数据一致性算法 (保证双A机房模式下，数据保证最终一致性，**亮点**)
 
-\5. 文件同步
+5. 文件同步
 
 ​    a. 站点镜像 (进行数据复制的同时，复制关联的图片，比如复制产品数据，同时复制产品图片).
 
@@ -173,9 +173,9 @@ Extract/Transform/Load 阶段：类似于数据仓库的ETL模型，具体可为
 
 说明.
 
-\1. insert/行记录update 执行merge sql，解决重复数据执行
+1. insert/行记录update 执行merge sql，解决重复数据执行
 
-\2. 合并算法执行后，单pk主键只有一条记录，减少并行load算法的复杂性(比如batch合并，并行/串行等处理)
+2. 合并算法执行后，单pk主键只有一条记录，减少并行load算法的复杂性(比如batch合并，并行/串行等处理)
 
 ### 数据入库算法
 
@@ -193,13 +193,13 @@ Extract/Transform/Load 阶段：类似于数据仓库的ETL模型，具体可为
 
 # 初步性能指标：
 
-\1. 单机房同步
+1. 单机房同步
 
    a. 100tps ， 延迟100ms
 
    b. 5000tps, 延迟1s
 
-\2. 中美异地机房同步
+2. 中美异地机房同步
 
    a. 100tps ， 延迟2s
 
