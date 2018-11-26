@@ -1,5 +1,13 @@
 ### 架构
-![RMQ](https://github.com/javahongxi/whatsmars/blob/master/whatsmars-mq/whatsmars-mq-rocketmq/RMQ.png)
+![img](https://github.com/javahongxi/whatsmars/blob/master/whatsmars-mq/whatsmars-mq-rocketmq/RMQ.png)
+
+### 概念模型
+最基本的概念模型与扩展后段概念模型
+![img](https://github.com/javahongxi/whatsmars/blob/master/whatsmars-mq/whatsmars-mq-rocketmq/imgs/conceptual_model_1.png)
+![img](https://github.com/javahongxi/whatsmars/blob/master/whatsmars-mq/whatsmars-mq-rocketmq/imgs/conceptual_model_2.jpeg)
+
+### 存储模型
+![img](https://github.com/javahongxi/whatsmars/blob/master/whatsmars-mq/whatsmars-mq-rocketmq/imgs/storage_model.jpeg)
 
 ### User Guide
 - RocketMQ是一款分布式消息中间件，最初是由阿里巴巴消息中间件团队研发并大规模应用于生产系统，满足线上海量消息堆积的需求，
