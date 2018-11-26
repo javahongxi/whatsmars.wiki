@@ -28,12 +28,19 @@ NameServer本身是无状态的，也就是说NameServer中的Broker、Topic等�
 费端处理。RocketMQ 4.3+支持事务消息，可用于分布式事务场景(最终一致性)。
 - 关于queueNums:
   + 客户端自动创建，Math.min算法决定最多只会创建8个(BrokerConfig)队列，若要超过8个，可通过控制台创建/修改，Topic配置保存在store/config/topics.json
-  + 读写队列数(writeQueueNums/readQueueNums)仅是逻辑概念，实际队列数以写队列数为准，当读队列数小于写队列数时，部分队列将不会被消费，大于写队列时跟等于一样。
+  + Consumer的数量应不大于队列数(实际是readQueueNums)
+  + 读写队列数(writeQueueNums/readQueueNums)是RocketMQ特有的概念，可通过console修改。实验后的结果显示，当readQueueNums<writeQueueNums时，
+  将有(writeQueueNums-readQueueNums)个队列不会被消费，当readQueueNums>writeQueueNums时，将基于readQueueNums和Consumer数量进行负载均衡(集群模式)，
+  个人理解前者在顺序消息增加队列时有用
 - Broker上存Topic信息，Topic由多个队列组成，队列会平均分散在多个Broker上。Producer的发送机制保证消息尽量平均分布到
-所有队列中，最终效果就是所有消息都平均落在每个Broker上。Consumer的个数应不大于队列数。
-- CommitLog是存储消息元数据的文件，所有topic的消息统一保存，达到上限后新建，会定期清理。ConsumerQueue相当于CommitLog的索引文件，
-消费者消费时会先从ConsumerQueue中查找消息在commitLog中的offset，再去CommitLog中找元数据。如果某个消息只在CommitLog中有数据，
-没在ConsumerQueue中，则消费者无法消费，RocketMQ的事务消息实现就利用了这一点。
+所有队列中，最终效果就是所有消息都平均落在每个Broker上。
+- RocketMQ的消息的存储是由ConsumeQueue和CommitLog配合来完成的，ConsumeQueue中只存储很少的数据，消息主体都是通过CommitLog来进行读写。
+如果某个消息只在CommitLog中有数据，而ConsumeQueue中没有，则消费者无法消费，RocketMQ的事务消息实现就利用了这一点。
+  + CommitLog：是消息主体以及元数据的存储主体，对CommitLog建立一个ConsumeQueue，每个ConsumeQueue对应一个（概念模型中的）MessageQueue，所以只要有
+  CommitLog在，ConsumeQueue即使数据丢失，仍然可以恢复出来。
+  + ConsumeQueue：是一个消息的逻辑队列，存储了这个Queue在CommitLog中的起始offset，log大小和MessageTag的hashCode。每个Topic下的每个Queue都有一个对应的
+  ConsumeQueue文件，例如Topic中有三个队列，每个队列中的消息索引都会有一个编号，编号从0开始，往上递增。并由此一个位点offset的概念，有了这个概念，就可以对
+  Consumer端的消费情况进行队列定义。
 - RocketMQ的高性能在于顺序写盘(CommitLog)、零拷贝和跳跃读(尽量命中PageCache)，高可靠性在于刷盘和Master/Slave，另外NameServer
 全部挂掉不影响已经运行的Broker,Producer,Consumer。
 - 发送消息负载均衡，且发送消息线程安全(可满足多个实例死循环发消息)，集群消费模式下消费者端负载均衡，这些特性加上上述的高性能读写，
