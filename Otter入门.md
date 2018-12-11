@@ -255,3 +255,5 @@ Extract模块：
 - Pipeline：从源端到目标端的整个过程描述，主要由一些同步映射过程组成
 - Channel：同步通道，单向同步中一个Pipeline组成，在双向同步中有两个Pipeline组成
 - Node : 处理同步过程的工作节点，对应一个jvm
+
+[关于canal数据同步组件](https://shift-alt-ctrl.iteye.com/blog/2399603)
