@@ -4,7 +4,7 @@
 - 程序正常退出
 - 程序中使用System.exit()退出JVM
 - 系统发生OutofMemory异常
-- 使用kill pid干掉JVM进程的时候（kill -9 是不能触发ShutdownHook的，应该 kill -> sleep -> kill -9）
+- 使用kill pid干掉JVM进程的时候（kill -9 是不能触发ShutdownHook的，应该 kill -> sleep -> kill -9, 最好参考官方脚本）
 
 ### Dubbo优雅停机代码解读
 
