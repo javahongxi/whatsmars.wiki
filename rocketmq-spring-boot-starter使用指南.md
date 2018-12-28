@@ -47,8 +47,8 @@ public class ProducerApplication implements CommandLineRunner {
         rocketMQTemplate.syncSend("test-topic-1", "Hello, World! I'm from simple message", "18122811143034568830");
 		
 		// topic: arkOrder，tag: paid, cacel
-		rocketMQTemplate.convertAndSend("arkOrder:paid", "Hello, World!");
-        rocketMQTemplate.convertAndSend("arkOrder:cancel", "Hello, World!");
+		rocketMQTemplate.convertAndSend("ORDER:paid", "Hello, World!");
+        rocketMQTemplate.convertAndSend("ORDER:cancel", "Hello, World!");
 		
 	    // 消息体为自定义对象
         rocketMQTemplate.convertAndSend("test-topic-2", new OrderPaidEvent("T_001", new BigDecimal("88.00")));
