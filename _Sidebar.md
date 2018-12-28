@@ -5,7 +5,11 @@
 * [[各种解决方案]]
 * [[Dubbo框架设计]]
 * [[Dubbo优雅停机]]
+* [[dubbo-spring-boot-starter使用指南]]
 * [[RocketMQ吐血总结]]
+* [[rocketmq-spring-boot-starter使用指南]]
+* [[Mybatis multi-database in spring-boot]]
+* [[Redis客户端简单封装]]
 * [[Otter入门]]
 
 **杂谈**
