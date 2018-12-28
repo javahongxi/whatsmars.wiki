@@ -1,6 +1,3 @@
-
-`git@git.missfresh.cn:arch/rocketmq-spring-boot-starter.git`
-
 ### 针对官方starter修改点 [官方](https://github.com/apache/rocketmq-spring)
 - 支持连接多个集群(订阅) （官方一个应用只能连接一个集群）
 - 顺序消息消费失败，可配重试次数 （非顺序消息默认重试16次，每次时间延后）
