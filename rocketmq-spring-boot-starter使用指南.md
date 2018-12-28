@@ -46,7 +46,7 @@ public class ProducerApplication implements CommandLineRunner {
         // 第三个参数为key
         rocketMQTemplate.syncSend("test-topic-1", "Hello, World! I'm from simple message", "18122811143034568830");
 		
-		// topic: arkOrder，tag: paid, cacel
+		// topic: ORDER，tag: paid, cacel
 		rocketMQTemplate.convertAndSend("ORDER:paid", "Hello, World!");
         rocketMQTemplate.convertAndSend("ORDER:cancel", "Hello, World!");
 		
