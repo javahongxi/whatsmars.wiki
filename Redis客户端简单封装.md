@@ -124,6 +124,13 @@ public class RedisClusterClient implements FactoryBean<JedisCluster>, Initializi
 }
 ```
 
+```java
+public interface RedisCallback<T> {
+
+    T doInRedis(ShardedJedis jedis);
+}
+```
+
 
 ```java
 /**
@@ -134,6 +141,15 @@ public class RedisClusterClient implements FactoryBean<JedisCluster>, Initializi
 public class RedisTemplate {
 
     private ShardedJedisPool shardedJedisPool;
+
+    public <T> T execute(RedisCallback<T> action) {
+        ShardedJedis jedis = fetchJedis();
+        try {
+            return action.doInRedis(jedis);
+        } finally {
+            release(jedis);
+        }
+    }
 
     public void set(String key, String value) {
         ShardedJedis jedis = fetchJedis();
@@ -249,7 +265,7 @@ public class RedisTemplate {
         }
     }
 
-    public long addSet(String key, String... values) {
+    public long sadd(String key, String... values) {
         ShardedJedis jedis = fetchJedis();
         try {
             return jedis.sadd(key, values);
@@ -258,7 +274,7 @@ public class RedisTemplate {
         }
     }
 
-    public Set<String> getSet(String key) {
+    public Set<String> smembers(String key) {
         ShardedJedis jedis = fetchJedis();
         try {
             return jedis.smembers(key);
@@ -412,6 +428,19 @@ public class Demo {
         String key = "domain";
         redisTemplate.set(key, "hongxi.org");
         assert "hongxi.org".equals(redisTemplate.get(key));
+    }
+
+    @Test
+    public void testCallback() {
+        String key = "countries";
+        redisTemplate.sadd(key, "China", "America", "Japan");
+        Long result = redisTemplate.execute(new RedisCallback<Long>() {
+            @Override
+            public Long doInRedis(ShardedJedis jedis) {
+                return jedis.scard(key);
+            }
+        });
+        assert 3 == result;
     }
 }
 ```
