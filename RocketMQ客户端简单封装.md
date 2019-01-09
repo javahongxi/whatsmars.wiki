@@ -324,7 +324,7 @@ public class Consumer extends ClientConfig implements FactoryBean<DefaultMQPushC
     }
 }
 ```
-
+---
 demo:
 
 rocketmq-producer.xml
