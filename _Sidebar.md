@@ -2,7 +2,7 @@
 * [[HOME]]
 
 **技术**
-* [[各种解决方案]]
+* [[Byte Stack]]
 * [[Dubbo框架设计]]
 * [[Dubbo优雅停机]]
 * [[dubbo-spring-boot-starter使用指南]]
