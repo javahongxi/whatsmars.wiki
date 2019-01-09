@@ -10,6 +10,7 @@
 * [[rocketmq-spring-boot-starter使用指南]]
 * [[Mybatis multi-database in spring-boot]]
 * [[Redis客户端简单封装]]
+* [[RocketMQ客户端简单封装]]
 * [[Otter入门]]
 
 **杂谈**
