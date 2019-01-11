@@ -1,5 +1,5 @@
 ```xml
-<dependencies>
+    <dependencies>
         <dependency>
             <groupId>redis.clients</groupId>
             <artifactId>jedis</artifactId>
