@@ -9,6 +9,11 @@
     <artifactId>dubbo-spring-boot-starter</artifactId>
     <version>0.2.0</version>
 </dependency>
+<dependency>
+    <groupId>com.alibaba</groupId>
+    <artifactId>dubbo</artifactId>
+    <version>2.6.4</version>
+</dependency>
 ```
 *千万不要使用以下依赖(已废弃)*
 ```xml
