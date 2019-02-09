@@ -3,6 +3,7 @@
 
 **技术**
 * [[Rocket Stack]]
+* [[SPI and API]]
 * [[Dubbo框架设计]]
 * [[Dubbo优雅停机]]
 * [[dubbo-spring-boot-starter使用指南]]
