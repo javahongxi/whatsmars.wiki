@@ -146,7 +146,8 @@ public class DubboConfig {
      * 配置文件里配置默认的，这里配置其他需要的
      */
     @Bean("otherRegistry")
-@ConfigurationProperties(prefix = "registry.other")
+  
+  @ConfigurationProperties(prefix = "registry.other")
     public RegistryConfig otherRegistry() {
         return new RegistryConfig();
     }
