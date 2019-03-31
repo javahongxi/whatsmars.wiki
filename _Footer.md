@@ -1,1 +1,1 @@
-*wiki.hongxi.org* 欢迎关注微信公众号“Java生态研究”
+*wiki.hongxi.org*
