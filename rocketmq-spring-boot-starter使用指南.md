@@ -1,4 +1,4 @@
-`https://github.com/apache/rocketmq-spring.git`
+`https://github.com/javahongxi/whatsmars.git`
 
 ### 针对官方starter修改点 [官方](https://github.com/apache/rocketmq-spring)
 - 支持连接多个集群(订阅) （官方一个应用只能连接一个集群）
