@@ -13,7 +13,7 @@
 * [[Redis客户端简单封装]]
 * [[RocketMQ客户端简单封装]]
 * [[Otter入门]]
-* [[RocketMQ深入研究]]
+* [[RocketMQ VS kafka]]
 
 **杂谈**
 * [[如何量化考核技术人员的KPI？]]
