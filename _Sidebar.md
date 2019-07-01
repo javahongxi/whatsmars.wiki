@@ -1,18 +1,6 @@
 **首页**
 * [[HOME]]
 
-**技术**
-* [[Rocket Stack]]
-* [[SPI and API]]
-* [[Dubbo框架设计]]
-* [[Dubbo优雅停机]]
-* [[dubbo-spring-boot-starter使用指南]]
-* [[rocketmq-spring-boot-starter使用指南]]
-* [[Mybatis multi-database in spring-boot 2]]
-* [[Redis客户端简单封装]]
-* [[RocketMQ客户端简单封装]]
-* [[Otter入门]]
-
 **RocketMQ深入研究**
 * [[RocketMQ吐血总结]]
 * [[RocketMQ VS kafka]]
@@ -27,6 +15,18 @@
 * [[集群]]
 * [[负载均衡]]
 * [[服务调用过程]]
+
+**其他**
+* [[Rocket Stack]]
+* [[SPI and API]]
+* [[Dubbo框架设计]]
+* [[Dubbo优雅停机]]
+* [[dubbo-spring-boot-starter使用指南]]
+* [[rocketmq-spring-boot-starter使用指南]]
+* [[Mybatis multi-database in spring-boot 2]]
+* [[Redis客户端简单封装]]
+* [[RocketMQ客户端简单封装]]
+* [[Otter入门]]
 
 **杂谈**
 * [[如何量化考核技术人员的KPI？]]
