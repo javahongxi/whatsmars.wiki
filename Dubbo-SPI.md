@@ -165,7 +165,7 @@ private T createExtension(String name) {
 }
 ```
 
-createExtension 方法的逻辑稍复杂一下，包含了如下的步骤：
+createExtension 方法的逻辑稍复杂一些，包含了如下的步骤：
 
 1. 通过 getExtensionClasses 获取所有的拓展类
 2. 通过反射创建拓展对象
