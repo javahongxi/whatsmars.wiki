@@ -132,20 +132,20 @@ Java内存模型中定义的两项操作之间的次序关系，如果说操作A
 
 下面是Java内存模型下一些”天然的“happens-before关系，这些happens-before关系无须任何同步器协助就已经存在，可以在编码中直接使用。如果两个操作之间的关系不在此列，并且无法从下列规则推导出来的话，它们就没有顺序性保障，虚拟机可以对它们进行随意地重排序。
 
-**a.程序次序规则(Pragram Order Rule)：**在一个线程内，按照程序代码顺序，书写在前面的操作先行发生于书写在后面的操作。准确地说应该是控制流顺序而不是程序代码顺序，因为要考虑分支、循环结构。
+**a.程序次序规则(Pragram Order Rule)**：在一个线程内，按照程序代码顺序，书写在前面的操作先行发生于书写在后面的操作。准确地说应该是控制流顺序而不是程序代码顺序，因为要考虑分支、循环结构。
 
 **b.管程锁定规则(Monitor Lock Rule)**：一个unlock操作先行发生于后面对同一个锁的lock操作。这里必须强调的是同一个锁，而”后面“是指时间上的先后顺序。
 
-**c.volatile变量规则(Volatile Variable Rule)：**对一个volatile变量的写操作先行发生于后面对这个变量的读取操作，这里的”后面“同样指时间上的先后顺序。
+**c.volatile变量规则(Volatile Variable Rule)**：对一个volatile变量的写操作先行发生于后面对这个变量的读取操作，这里的”后面“同样指时间上的先后顺序。
 
-**d.线程启动规则(Thread Start Rule)：**Thread对象的start()方法先行发生于此线程的每一个动作。
+**d.线程启动规则(Thread Start Rule)**：Thread对象的start()方法先行发生于此线程的每一个动作。
 
-**e.线程终于规则(Thread Termination Rule)：**线程中的所有操作都先行发生于对此线程的终止检测，我们可以通过Thread.join()方法结束，Thread.isAlive()的返回值等作段检测到线程已经终止执行。
+**e.线程终于规则(Thread Termination Rule)**：线程中的所有操作都先行发生于对此线程的终止检测，我们可以通过Thread.join()方法结束，Thread.isAlive()的返回值等作段检测到线程已经终止执行。
 
-**f.线程中断规则(Thread Interruption Rule)：**对线程interrupt()方法的调用先行发生于被中断线程的代码检测到中断事件的发生，可以通过Thread.interrupted()方法检测是否有中断发生。
+**f.线程中断规则(Thread Interruption Rule)**：对线程interrupt()方法的调用先行发生于被中断线程的代码检测到中断事件的发生，可以通过Thread.interrupted()方法检测是否有中断发生。
 
-**g.对象终结规则(Finalizer Rule)：**一个对象初始化完成(构造方法执行完成)先行发生于它的finalize()方法的开始。
+**g.对象终结规则(Finalizer Rule)**：一个对象初始化完成(构造方法执行完成)先行发生于它的finalize()方法的开始。
 
-**g.传递性(Transitivity)：**如果操作A先行发生于操作B，操作B先行发生于操作C，那就可以得出操作A先行发生于操作C的结论。
+**g.传递性(Transitivity)**：如果操作A先行发生于操作B，操作B先行发生于操作C，那就可以得出操作A先行发生于操作C的结论。
 
 一个操作”时间上的先发生“不代表这个操作会是”先行发生“，那如果一个操作”先行发生“是否就能推导出这个操作必定是”时间上的先发生 “呢？也是不成立的，一个典型的例子就是指令重排序。所以时间上的先后顺序与happens-before原则之间基本没有什么关系，所以衡量并发安全问题一切必须以happens-before 原则为准。
