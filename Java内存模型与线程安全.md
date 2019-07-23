@@ -156,5 +156,6 @@ synchronized可以保证代码块中所有被访问的变量将会从主存中�
 
 释放锁的最后写volatile变量state，在获取锁时首先读这个volatile变量。JSR133之后增强了volatile语义，禁止了volatile变量与普通变量之间的重排序，根据volatile的happens-before规则，释放锁的线程在写volatile变量之前可见的共享变量，在获取锁的线程读取同一个volatile变量后将立即变的对获取锁的线程可见。​
 
+JSR133:
 > 加强了volatile变量的语义，需要有acquire和release语义。在原始的规范中，volatile变量的访问和非volatile变量的访问之间可以自由地重序。
-加强了final字段的语义，无需显式地同步，不可变对象也是线程安全的。这可能需要在给final字段赋值的那些构造器的末尾加上store-store屏障。
+<br>加强了final字段的语义，无需显式地同步，不可变对象也是线程安全的。这可能需要在给final字段赋值的那些构造器的末尾加上store-store屏障。
