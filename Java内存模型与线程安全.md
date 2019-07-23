@@ -158,4 +158,4 @@ JSR133:
 > 加强了volatile变量的语义，需要有acquire和release语义。在原始的规范中，volatile变量的访问和非volatile变量的访问之间可以自由地重序。
 <br>加强了final字段的语义，无需显式地同步，不可变对象也是线程安全的。这可能需要在给final字段赋值的那些构造器的末尾加上store-store屏障。
 
-[Java内存模型FAQ](http://ifeve.com/jsr133/)
+[Java内存模型FAQ](http://ifeve.com/jmm-faq/)
