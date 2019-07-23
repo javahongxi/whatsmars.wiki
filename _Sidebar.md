@@ -2,6 +2,9 @@
 * [[HOME]]
 * [[技术博客和书籍]] 🔥
 
+**Java**
+* [[Java内存模型与线程安全]]
+
 **RocketMQ深入研究** 🔥
 * [[RocketMQ吐血总结]]
 * [[RocketMQ VS kafka]]
