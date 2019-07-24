@@ -1,6 +1,6 @@
 Java反射机制可以让我们在编译期(Compile Time)之外的运行期(Runtime)检查类，接口，变量以及方法的信息。反射还可以让我们在运行期实例化对象，调用方法，通过调用get/set方法获取变量的值。
 
-Java反射机制功能强大而且非常实用。举个例子，你可以用反射机制把Java对象映射到数据库表，就像[Butterfly Persistence](http://butterfly.jenkov.com/)所做的那样，或者把脚本中的一段语句在运行期映射到相应的对象调用方法上，就像 [Butterfly Container](http://butterfly.jenkov.com/)在解析它的配置脚本时所做的那样。
+Java反射机制功能强大而且非常实用。举个例子，你可以用反射机制把Java对象映射到数据库表，就像Butterfly Persistence（译者注：原作者所编写的框架）所做的那样，或者把脚本中的一段语句在运行期映射到相应的对象调用方法上，就像 Butterfly Container（译者注：原作者所编写的框架）在解析它的配置脚本时所做的那样。
 
 
 
@@ -10,16 +10,17 @@ Java反射机制功能强大而且非常实用。举个例子，你可以用反�
 
 该系列文章中所描述介绍的是Java 6版本的反射机制。
 
-Java反射的例子
-
-下面是一个Java反射的简单例子：
-
-```java
-Method[] methods = MyObject.class.getMethods();
-
-for(Method method : methods){
-    System.out.println("method = " + method.getName());
-}
-```
-
-在这个例子中通过调用MyObject类的class属性获取对应的Class类的对象，通过这个Class类的对象获取MyObject类中的方法集合。迭代这个方法的集合并且打印每个方法的名字。
+| **1** | **Java Reflection 教程**                                     |
+| ----- | ------------------------------------------------------------ |
+| 2     | [Java反射指南](http://ifeve.com/java-reflection-tutorial/)   |
+| 3     | [Java Reflection: Classes](http://ifeve.com/java-reflection-classes/) |
+| 4     | [Java Reflection: 构造器](http://ifeve.com/java-reflection-constructors/) |
+| 5     | [Java Reflection: 变量](http://ifeve.com/java-reflection-fields/) |
+| 6     | [Java Reflection: 方法](http://ifeve.com/java-reflection五方法/) |
+| 7     | [Java Reflection: Getters and Setters](http://ifeve.com/java-reflection六getters-and-setters/) |
+| 8     | [Java Reflection: 私有变量和私有方法](http://ifeve.com/java-reflection-7/) |
+| 9     | [Java Reflection: 注解](http://ifeve.com/java-reflection-8-annotation/) |
+| 10    | [Java Reflection: 泛型](http://ifeve.com/java-reflection-9-generics/) |
+| 11    | [Java Reflection: 数组](http://ifeve.com/java-reflection-10-arrays/) |
+| 12    | [Java Reflection: 动态代理](http://ifeve.com/java-reflection-11-dynamic-proxies/) |
+| 13    | [Java Reflection: 动态类加载与重载](http://ifeve.com/dynamic-class-loading-reloading/) |
