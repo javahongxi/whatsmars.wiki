@@ -10,6 +10,7 @@
 * [[AQS详解]]
 * [[synchronized详解]]
 * [[Java并发结构]]
+* [[深入分析volatile的实现原理]]
 
 **RocketMQ深入研究** 🔥
 * [[RocketMQ吐血总结]]
