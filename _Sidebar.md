@@ -8,6 +8,7 @@
 * [[Java内存模型FAQ]]
 * [[同步和Java内存模型]]
 * [[AQS详解]]
+* [[Java并发结构]]
 
 **RocketMQ深入研究** 🔥
 * [[RocketMQ吐血总结]]
