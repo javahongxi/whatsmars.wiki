@@ -3,14 +3,14 @@
 * [[技术博客和书籍]]
 
 **Java核心技术** 🔥
-* [[JUC Java内存模型与线程安全]]
+* [[JUC JMM与线程安全]]
 * [[JUC 指令重排与内存屏障]]
 * [[JUC Java内存模型FAQ]]
 * [[JUC 同步和Java内存模型]]
 * [[JUC AQS详解]]
 * [[JUC synchronized详解]]
 * [[JUC Java并发结构]]
-* [[JUC 深入分析volatile的实现原理]]
+* [[JUC volatile实现原理]]
 * [[NIO 概述]]
 * [[NIO Channel]]
 * [[NIO Buffer]]
