@@ -199,7 +199,7 @@ buffer.reset();  //set position back to mark.
 
 ### equals()与compareTo()方法
 
-可以使用equals()和compareTo()方法两个Buffer。
+可以使用equals()和compareTo()方法比较两个Buffer。
 
 #### equals()
 
