@@ -24,7 +24,7 @@ socketChannel.close();
 
 ### 从 SocketChannel 读取数据
 
-要从SocketChannel中读取数据，调用一个read()的方法之一。以下是例子：
+要从SocketChannel中读取数据，调用一个read()的方法即可。以下是例子：
 
 ```java
 ByteBuffer buf = ByteBuffer.allocate(48);
