@@ -40,8 +40,6 @@ Java NIO: Gathering Write
 ByteBuffer header = ByteBuffer.allocate(128);
 ByteBuffer body   = ByteBuffer.allocate(1024);
 
-//write data into buffers
-
 ByteBuffer[] bufferArray = { header, body };
 
 channel.write(bufferArray);
