@@ -15,7 +15,7 @@ FileChannel inChannel = aFile.getChannel();
 
 ### 从FileChannel读取数据
 
-调用多个read()方法之一从FileChannel中读取数据。如：
+调用read()方法从FileChannel中读取数据。如：
 
 ```java
 ByteBuffer buf = ByteBuffer.allocate(48);
