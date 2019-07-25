@@ -28,8 +28,8 @@
 * [[Reflection 动态代理]]
 
 **RocketMQ深入研究** 🔥
-* [[RocketMQ吐血总结]]
-* [[RocketMQ VS kafka]]
+* [[RocketMQ 吐血总结]]
+* [[RocketMQ vs. kafka]]
 
 **Dubbo源码导读** 🔥
 * [[Dubbo SPI]]
@@ -43,14 +43,14 @@
 * [[Dubbo 服务调用过程]]
 
 **其他**
-* [[Dubbo框架设计]]
-* [[Dubbo优雅停机]]
+* [[Dubbo 框架设计]]
+* [[Dubbo 优雅停机]]
 * [[dubbo-spring-boot-starter使用指南]]
 * [[rocketmq-spring-boot-starter使用指南]]
 * [[Mybatis multi-database in spring-boot 2]]
-* [[Redis客户端简单封装]]
-* [[RocketMQ客户端简单封装]]
-* [[Otter入门]]
+* [[Redis 客户端简单封装]]
+* [[RocketMQ 客户端简单封装]]
+* [[Otter 入门]]
 
 **杂谈**
 * [[如何量化考核技术人员的KPI？]]
