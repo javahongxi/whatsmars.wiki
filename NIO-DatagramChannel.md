@@ -40,7 +40,7 @@ buf.flip();
 int bytesSent = channel.send(buf, new InetSocketAddress("jenkov.com", 80));
 ```
 
-这个例子发送一串字符到”jenkov.com”服务器的UDP端口80。 因为服务端并没有监控这个端口，所以什么也不会发生。也不会通知你发出的数据包是否已收到，因为UDP在数据传送方面没有任何保证。
+这个例子发送一串字符到”jenkov.com”服务器的UDP端口80。 因为服务端并没有监听这个端口，所以什么也不会发生。也不会通知你发出的数据包是否已收到，因为UDP在数据传送方面没有任何保证。
 
 ### 连接到特定的地址
 
