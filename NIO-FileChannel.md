@@ -81,7 +81,7 @@ long fileSize = channel.size();
 
 ### FileChannel的truncate方法
 
-可以使用FileChannel.truncate()方法截取一个文件。截取文件时，文件将中指定长度后面的部分将被删除。如：
+可以使用FileChannel.truncate()方法截取一个文件。截取文件时，指定长度后面的部分将被删除。如：
 
 ```java
 channel.truncate(1024);
