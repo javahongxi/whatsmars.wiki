@@ -20,7 +20,7 @@ Selector（选择器）是Java NIO中能够检测一到多个NIO通道，并能�
 但是，需要记住，现代的操作系统和CPU在多任务方面表现的越来越好，所以多线程的开销随着时间的推移，变得越来越小了。实际上，如果一个CPU有多个内核，不使用多任务可能是在浪费CPU能力。不管怎么说，关于那种设计的讨论应该放在另一篇不同的文章中。在这里，只要知道使用Selector能够处理多个通道就足够了。
 
 下面是单线程使用一个Selector处理3个channel的示例图：
-
+![img](https://github.com/javahongxi/static/blob/master/nio_02.png)
 
 
 ### Selector的创建
