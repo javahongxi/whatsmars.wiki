@@ -47,12 +47,13 @@ Java虚拟机为了实现跨平台(不同的硬件平台和各种操作系统)�
 
 下面这个表格列出不同类型任务在线程优先级设定上的通常约定。在很多并发应用中，在任一指定的时间点上，只有相对较少的线程处于可执行的状态（另外的线程可能由于各种原因处于阻塞状态），在这种情况下，没有什么理由需要去管理线程的优先级。另一些情况下，在线程优先级上的调整可能会对并发系统的调优起到一些作用。
 
-范围  用途
-10      Crisis management（应急处理）
-7-9    Interactive, event-driven（交互相关，事件驱动）
-4-6    IO-bound（IO限制类）
-2-3    Background computation（后台计算）
-1        Run only if nothing else can（仅在没有任何线程运行时运行的）
+范围 | 用途
+---- | ----
+10   |   Crisis management（应急处理）
+7-9  |  Interactive, event-driven（交互相关，事件驱动）
+4-6  |  IO-bound（IO限制类）
+2-3  |  Background computation（后台计算）
+1    |   Run only if nothing else can（仅在没有任何线程运行时运行的）
 
 ## 控制方法
 
