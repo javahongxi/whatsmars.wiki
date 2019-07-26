@@ -42,6 +42,9 @@ Java栈总是与线程关联在一起的，每当创建一个线程，JVM就会�
 
 本地方法栈和Java栈所发挥的作用非常相似，区别不过是Java栈为JVM执行Java方法服务，而本地方法栈为JVM执行Native方法服务。本地方法栈也会抛出StackOverflowError和OutOfMemoryError异常。
 
+**Java运行时内存区域与硬件内存架构之间的桥接**
+硬件内存架构没有区分线程栈和堆，对于硬件，所有的线程栈和堆都分布在主内中。部分线程栈和堆可能有时候会出现在CPU缓存中和CPU内部的寄存器中。如下图所示：
+![img](https://github.com/javahongxi/static/blob/master/volatile_02.png)
 
 
 **一.JAVA内存模型(JMM)**
