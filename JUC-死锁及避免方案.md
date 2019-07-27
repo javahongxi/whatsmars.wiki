@@ -96,9 +96,9 @@ Transaction 2, request 2, tries to lock record 1 for update.
 
 在有些情况下死锁是可以避免的。本文将展示三种用于避免死锁的技术：
 
-1. [加锁顺序](http://ifeve.com/deadlock-prevention/#ordering)
-2. [加锁时限](http://ifeve.com/deadlock-prevention/#timeout)
-3. [死锁检测](http://ifeve.com/deadlock-prevention/#detection)
+1. [加锁顺序]()
+2. [加锁时限]()
+3. [死锁检测]()
 
 
 
