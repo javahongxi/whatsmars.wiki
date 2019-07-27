@@ -16,6 +16,7 @@
 * [[JUC 死锁及避免方案]]
 * [[JUC 读写锁简单实现]]
 * [[JUC 信号量]]
+* [[JUC 阻塞队列]]
 * [[NIO Overview]]
 * [[NIO Channel]]
 * [[NIO Buffer]]
