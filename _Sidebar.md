@@ -13,6 +13,7 @@
 * [[JUC 线程和同步]]
 * [[JUC 线程通信]]
 * [[JUC ThreadLocal介绍及原理]]
+* [[JUC 死锁及避免方案]]
 * [[NIO Overview]]
 * [[NIO Channel]]
 * [[NIO Buffer]]
