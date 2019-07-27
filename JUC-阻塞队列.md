@@ -19,7 +19,7 @@ public class BlockingQueue {
 
     public BlockingQueue(int limit){
 
-    		this.limit = limit;
+    	this.limit = limit;
 
     }
 
@@ -27,13 +27,13 @@ public class BlockingQueue {
 
         while (this.queue.size() == this.limit) {
 
-        		wait();
+            wait();
 
         }
 
         if (this.queue.size() == 0) {
 
-        		notifyAll();
+            notifyAll();
 
         }
 
@@ -45,13 +45,13 @@ public class BlockingQueue {
 
         while (this.queue.size() == 0) {
 
-        		wait();
+            wait();
 
         }
 
         if (this.queue.size() == this.limit) {
 
-        		notifyAll();
+            notifyAll();
 
         }
 
