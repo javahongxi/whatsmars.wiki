@@ -1,16 +1,18 @@
 Java中的ThreadLocal类可以让你创建的变量只被同一个线程进行读和写操作。因此，尽管有两个线程同时执行一段相同的代码，而且这段代码又有一个指向同一个ThreadLocal变量的引用，但是这两个线程依然不能看到彼此的ThreadLocal变量域。
 
-1、[创建一个ThreadLocal对象](http://ifeve.com/java-theadlocal/#create)
+1、[创建一个ThreadLocal对象]()
 
-2、[访问ThreadLocal对象](http://ifeve.com/java-theadlocal/#access)
+2、[访问ThreadLocal对象]()
 
-3、[ThreadLocal泛型](http://ifeve.com/java-theadlocal/#generic)
+3、[ThreadLocal泛型]()
 
-4、[初始化ThreadLocal](http://ifeve.com/java-theadlocal/#initialize)
+4、[初始化ThreadLocal]()
 
-5、[Full ThreadLocal Example](http://ifeve.com/java-theadlocal/#example)
+5、[Full ThreadLocal Example]()
 
-6、[InheritableThreadLocal](http://ifeve.com/java-theadlocal/#inheritableThreadLocal)
+6、[InheritableThreadLocal]()
+
+7、[原理]()
 
 
 
