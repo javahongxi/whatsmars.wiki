@@ -9,7 +9,7 @@
 * [[JUC 同步和Java内存模型]]
 * [[JUC volatile实现原理]]
 * [[JUC AQS详解]]
-* [[JUC java1.6的synchronized优化]]
+* [[JUC synchronized优化]]
 * [[JUC 线程和同步]]
 * [[JUC 线程通信]]
 * [[JUC ThreadLocal介绍及原理]]
