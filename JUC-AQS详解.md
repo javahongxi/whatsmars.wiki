@@ -268,9 +268,9 @@ class Mutex {
 
 `CountDownLatch`类使用AQS同步状态来表示计数。当该计数为0时，所有的acquire操作（*译者注：acquire操作是从aqs的角度说的，对应到CountDownLatch中就是await方法*）才能通过。
 
-`FutureTask`类使用AQS同步状态来表示某个异步计算任务的运行状态（初始化、运行中、被取消和完成）。设置（*译者注：FutureTask的set方法*）或取消（*译者注：FutureTask的cancel方法*）一个`FutureTask`时会调用AQS的`release`操作，等待计算结果的线程的阻塞解除是通过AQS的`acquire`操作实现的。
+`FutureTask`类~~使用AQS同步状态来表示某个异步计算任务的运行状态（初始化、运行中、被取消和完成）。设置（*译者注：FutureTask的set方法*）或取消（*译者注：FutureTask的cancel方法*）一个`FutureTask`时会调用AQS的`release`操作，等待计算结果的线程的阻塞解除是通过AQS的`acquire`操作实现的。~~
 
-`SynchronousQueue`类（一种CSP*（Communicating Sequential Processes）*形式的传递）使用了内部的等待节点，这些节点可以用于协调生产者和消费者。同时，它使用AQS同步状态来控制当某个消费者消费当前一项时，允许一个生产者继续生产，反之亦然。
+`SynchronousQueue`类（一种CSP*（Communicating Sequential Processes）*形式的传递）~~使用了内部的等待节点，这些节点可以用于协调生产者和消费者。同时，它使用AQS同步状态来控制当某个消费者消费当前一项时，允许一个生产者继续生产，反之亦然。~~
 
 `java.util.concurrent`包的使用者当然也可以为自定义的应用定义自己的同步器。例如，那些曾考虑到过的，但没有采纳进这个包的同步器包括提供WIN32事件各种风格的语义类，二元信号量，集中管理的锁以及基于树的屏障。
 
