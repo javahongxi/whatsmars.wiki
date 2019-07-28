@@ -92,7 +92,7 @@ j.u.c包有一个`LockSuport`类，这个类中包含了解决这个问题的方
 
 整个框架的关键就是如何管理被阻塞的线程的队列，该队列是严格的FIFO队列，因此，框架不支持基于优先级的同步。
 
-同步队列的最佳选择是自身没有使用底层锁来构造的非阻塞数据结构，目前，业界对此很少有争议。而其中主要有两个选择：一个是Mellor-Crummey和Scott锁（MCS锁）[[9\]](http://ifeve.com/aqs-2/#r9)的变体，另一个是Craig，Landin和Hagersten锁（CLH锁）[[5\]](http://ifeve.com/aqs-2/#r5)[[8\]](http://ifeve.com/aqs-2/#r8)[[10\]](http://ifeve.com/aqs-2/#r10)的变体。一直以来，CLH锁仅被用于自旋锁。但是，在这个框架中，CLH锁显然比MCS锁更合适。因为CLH锁可以更容易地去实现“取消（cancellation）”和“超时”功能，因此我们选择了CLH锁作为实现的基础。但是最终的设计已经与原来的CLH锁有较大的出入，因此下文将对此做出解释。
+同步队列的最佳选择是自身没有使用底层锁来构造的非阻塞数据结构(AQS的同步队列是无锁、非阻塞的，即lock-free)，目前，业界对此很少有争议。而其中主要有两个选择：一个是Mellor-Crummey和Scott锁（MCS锁）[[9\]](http://ifeve.com/aqs-2/#r9)的变体，另一个是Craig，Landin和Hagersten锁（CLH锁）[[5\]](http://ifeve.com/aqs-2/#r5)[[8\]](http://ifeve.com/aqs-2/#r8)[[10\]](http://ifeve.com/aqs-2/#r10)的变体。一直以来，CLH锁仅被用于自旋锁。但是，在这个框架中，CLH锁显然比MCS锁更合适。因为CLH锁可以更容易地去实现“取消（cancellation）”和“超时”功能，因此我们选择了CLH锁作为实现的基础。但是最终的设计已经与原来的CLH锁有较大的出入，因此下文将对此做出解释。
 
 CLH队列实际上并不那么像队列，因为它的入队和出队操作都与它的用途（即用作锁）紧密相关。它是一个链表队列，通过两个字段`head`和`tail`来存取，这两个字段是可原子更新的，两者在初始化时都指向了一个空节点。
 
