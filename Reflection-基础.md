@@ -3,16 +3,16 @@ Java反射机制可以让我们在编译期(Compile Time)之外的运行期(Runt
 Java反射机制功能强大而且非常实用。举个例子，你可以用反射机制把Java对象映射到数据库表，就像[Butterfly Persistence](http://butterfly.jenkov.com/)所做的那样，或者把脚本中的一段语句在运行期映射到相应的对象调用方法上，就像 [Butterfly Container](http://butterfly.jenkov.com/)在解析它的配置脚本时所做的那样。
 
 使用Java反射机制可以在运行时期检查Java类的信息，检查Java类的信息往往是你在使用Java反射机制的时候所做的第一件事情，通过获取类的信息你可以获取以下相关的内容：
-[Class对象](http://ifeve.com/java-reflection-classes/#theClassObject)
-[类名](http://ifeve.com/java-reflection-classes/#theClassName)
-[修饰符](http://ifeve.com/java-reflection-classes/#theModifiers)
-[包信息](http://ifeve.com/java-reflection-classes/#thePackageInfo)
-[父类](http://ifeve.com/java-reflection-classes/#theSuperclass)
-[实现的接口](http://ifeve.com/java-reflection-classes/#theImplementedInterface)
-[构造器](http://ifeve.com/java-reflection-classes/#theConstructor)
-[方法](http://ifeve.com/java-reflection-classes/#theMethods)
-[变量](http://ifeve.com/java-reflection-classes/#theFields)
-[注解](http://ifeve.com/java-reflection-classes/#theAnnotations)
+[Class对象]()
+[类名]()
+[修饰符]()
+[包信息]()
+[父类]()
+[实现的接口]()
+[构造器]()
+[方法]()
+[变量]()
+[注解]()
 
 除了上述这些内容，还有很多的信息你可以通过反射机制获得，如果你想要知道全部的信息你可以查看相应的文档[JavaDoc for java.lang.Class](http://java.sun.com/javase/6/docs/api/java/lang/Class.html)里面有详尽的描述。
 
