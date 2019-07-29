@@ -2,14 +2,14 @@ Selector（选择器）是Java NIO中能够检测一到多个NIO通道，并能�
 
 下面是本文所涉及到的主题列表：
 
-1. [为什么使用Selector?](http://ifeve.com/selectors/#Why)
-2. [Selector的创建](http://ifeve.com/selectors/#Creating)
-3. [向Selector注册通道](http://ifeve.com/selectors/#Registering)
-4. [SelectionKey](http://ifeve.com/selectors/#SelectionKey)
-5. [通过Selector选择通道](http://ifeve.com/selectors/#Selecting)
-6. [wakeUp()](http://ifeve.com/selectors/#wakeUp)
-7. [close()](http://ifeve.com/selectors/#close)
-8. [完整的示例](http://ifeve.com/selectors/#Full)
+1. [为什么使用Selector?]()
+2. [Selector的创建]()
+3. [向Selector注册通道]()
+4. [SelectionKey]()
+5. [通过Selector选择通道]()
+6. [wakeUp()]()
+7. [close()]()
+8. [完整的示例]()
 
 
 
