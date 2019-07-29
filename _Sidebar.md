@@ -2,6 +2,10 @@
 * [[HOME]]
 * [[技术博客和书籍]]
 
+**Java基础**
+* [[Reflection 基础]]
+* [[Reflection 动态代理]]
+
 **Java核心技术** 🔥
 * [[JUC JMM与线程安全]]
 * [[JUC 指令重排与内存屏障]]
@@ -30,8 +34,6 @@
 * [[NIO DatagramChannel]]
 * [[NIO Pipe]]
 * [[NIO NIO vs. IO]]
-* [[Reflection 基础]]
-* [[Reflection 动态代理]]
 
 **RocketMQ深入研究** 🔥
 * [[RocketMQ 吐血总结]]
