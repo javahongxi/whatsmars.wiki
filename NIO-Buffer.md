@@ -4,16 +4,16 @@ Java NIO中的Buffer用于和NIO通道进行交互。如你所知，数据是从
 
 下面是NIO Buffer相关的话题列表：
 
-1. [Buffer的基本用法](http://ifeve.com/buffers/#basicusage)
-2. [Buffer的capacity,position和limit](http://ifeve.com/buffers/#cap-pos-limit)
-3. [Buffer的类型](http://ifeve.com/buffers/#buffertype)
-4. [Buffer的分配](http://ifeve.com/buffers/#allocate)
-5. [向Buffer中写数据](http://ifeve.com/buffers/#writetobuffer)
-6. [flip()方法](http://ifeve.com/buffers/#flip)
-7. [从Buffer中读取数据](http://ifeve.com/buffers/#read)
-8. [clear()与compact()方法](http://ifeve.com/buffers/#clearandcompact)
-9. [mark()与reset()方法](http://ifeve.com/buffers/#markandreset)
-10. [equals()与compareTo()方法](http://ifeve.com/buffers/#equalsandcompareto)
+1. [Buffer的基本用法]()
+2. [Buffer的capacity,position和limit]()
+3. [Buffer的类型]()
+4. [Buffer的分配]()
+5. [向Buffer中写数据]()
+6. [flip()方法]()
+7. [从Buffer中读取数据]()
+8. [clear()与compact()方法]()
+9. [mark()与reset()方法]()
+10. [equals()与compareTo()方法]()
 
 
 
