@@ -44,24 +44,6 @@
 
 带有DMA收集拷贝功能的sendfile实现的I/O只使用了2次用户空间与内核空间的上下文切换，以及2次数据的拷贝，而且这2次的数据拷贝都是非CPU拷贝。这样一来我们就实现了最理想的零拷贝I/O传输了，不需要任何一次的CPU拷贝，以及最少的上下文切换。
 
-> 许多Web服务器都支持零拷贝，如Tomcat和Apache，Java的NIO通过transferTo()提供了这个功能(通过DMA将磁盘文件中的内容拷贝到内核空间缓冲区中)。
-
-`FileChannel`
-```java
-    /**
-     * Transfers bytes from this channel's file to the given writable byte
-     * channel.
-     *
-     * <p> This method is potentially much more efficient than a simple loop
-     * that reads from this channel and writes to the target channel.  Many
-     * operating systems can transfer bytes directly from the filesystem cache
-     * to the target channel without actually copying them.  </p>
-     */
-    public abstract long transferTo(long position, long count,
-                                    WritableByteChannel target)
-        throws IOException;
-```
-
 传统I/O用户空间缓冲区中存有数据，因此应用程序能够对此数据进行修改等操作；而sendfile零拷贝消除了所有内核空间缓冲区与用户空间缓冲区之间的数据拷贝过程，因此sendfile零拷贝I/O的实现是完成在内核空间中完成的，这对于应用程序来说就无法对数据进行操作了。为了解决这个问题，Linux提供了mmap零拷贝来实现我们的需求。
 
 ### 通过mmap实现的零拷贝I/O
@@ -80,13 +62,44 @@ mmap(内存映射)是一个比sendfile昂贵但优于传统I/O的方法。
 Java NIO引入了用于通道的缓冲区的ByteBuffer。 ByteBuffer有三个主要的实现：
 
 #### HeapByteBuffer
-在调用ByteBuffer.allocate()时使用。 它被称为堆，因为它保存在JVM的堆空间中，因此你可以获得所有优势，如GC支持和缓存优化。 但是，它不是页面对齐的，这意味着如果你需要通过JNI与本地代码交谈，JVM将不得不复制到对齐的缓冲区空间。
+在调用ByteBuffer.allocate()时使用。它被称为堆缓冲，因为它保存在JVM的堆空间中，因此你可以获得所有优势，如GC支持和缓存优化。但是，它不是页面对齐的，这意味着如果你需要通过JNI调用本地代码，JVM会将堆内存Buffer拷贝一份到直接内存中。即HeapByteBuffer无法利用“零拷贝”。
 
 #### DirectByteBuffer
-在调用ByteBuffer.allocateDirect()时使用。 JVM将使用malloc()在堆空间之外分配内存空间。 因为它不是由JVM管理的，所以你的内存空间是页面对齐的，不受GC影响，这使得它成为处理本地代码的完美选择。 然而，你要像C程序员一样，自己管理这个内存，必须自己分配和释放内存来防止内存泄漏。
+在调用ByteBuffer.allocateDirect()时使用。JVM将使用malloc()在堆空间之外分配内存空间。因为它不是由JVM管理的，所以你的内存空间是页面对齐的，不受GC影响，这使得它成为处理本地代码的完美选择。然而，你要像C程序员一样，自己管理这个内存，必须自己分配和释放内存来防止内存泄漏。使用堆外直接内存进行读写，不需要进行字节缓冲区的二次拷贝，即DirectByteBuffer利用了“零拷贝”。
 
 #### MappedByteBuffer
-在调用FileChannel.map()时使用。 与DirectByteBuffer类似，这也是JVM堆外部的情况。 它基本上作为OS mmap()系统调用的包装函数，以便代码直接操作映射的物理内存数据。
+在调用FileChannel.map()时使用。与DirectByteBuffer类似，这也是JVM堆外部的情况。它基本上作为OS mmap()系统调用的包装函数，以便代码直接操作映射的物理内存数据。显然MappedByteBuffer也利用了“零拷贝”。
+```java
+    /**
+     * Maps a region of this channel's file directly into memory.
+     *
+     * <p> For most operating systems, mapping a file into memory is more
+     * expensive than reading or writing a few tens of kilobytes of data via
+     * the usual {@link #read read} and {@link #write write} methods.  From the
+     * standpoint of performance it is generally only worth mapping relatively
+     * large files into memory.  </p>
+     */
+    public abstract MappedByteBuffer map(MapMode mode,
+                                         long position, long size)
+        throws IOException;
+```
+
+### FileChannel
+很多操作系统直接将文件缓冲区的内容发送到目标Channel中，而不需要通过循环拷贝的方式，这是一种更加高效的传输方式，提升了传输性能，降低了CPU和内存占用，实现了文件传输的“零拷贝”。
+```java
+    /**
+     * Transfers bytes from this channel's file to the given writable byte
+     * channel.
+     *
+     * <p> This method is potentially much more efficient than a simple loop
+     * that reads from this channel and writes to the target channel.  Many
+     * operating systems can transfer bytes directly from the filesystem cache
+     * to the target channel without actually copying them.  </p>
+     */
+    public abstract long transferTo(long position, long count,
+                                    WritableByteChannel target)
+        throws IOException;
+```
 
 ### 总结
 零拷贝是操作系统底层的一种实现，我们在网络编程中，利用操作系统这一特性，可以大大提高数据传输的效率。这也是目前网络编程框架中都会采用的方式，理解好零拷贝，有助于我们进一步学习Netty等网络通信框架的底层原理。
