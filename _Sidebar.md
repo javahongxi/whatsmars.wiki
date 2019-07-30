@@ -1,6 +1,6 @@
 **首页**
 * [[HOME]]
-* [[技术博客和书籍]]
+* [[BLOGS&BOOKS]]
 * [[PROJECTS]]
 
 **Java基础**
