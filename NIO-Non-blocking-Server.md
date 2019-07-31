@@ -12,7 +12,7 @@
 
 ![img](https://github.com/javahongxi/static/blob/master/tomcat_01.jpeg)
 
-(注：tomcat的Acceptor是阻塞的；对于ServerSocketChannel/SocketChannel，Selector是可选的，当Channel+Selector组合使用时，必须设定blocking=false)
+(注：tomcat的Acceptor是阻塞的；对于ServerSocketChannel/SocketChannel，Selector是可选的，当Channel+Selector组合使用时，必须设定blocking=false；server是nio，client可以是nio/io等)
 
 ## 非阻塞式IO管道(Pipelines)
 
