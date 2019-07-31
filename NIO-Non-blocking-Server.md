@@ -12,13 +12,13 @@
 
 ![img](https://github.com/javahongxi/static/blob/master/tomcat_01.jpeg)
 
+(注：tomcat的Acceptor是阻塞的；对于ServerSocketChannel/SocketChannel，Selector是可选的，当Channel+Selector组合使用时，必须设定blocking=false)
+
 ## 非阻塞式IO管道(Pipelines)
 
 一个非阻塞式IO管道是由各个处理非阻塞式IO组件组成的链。其中包括读/写IO。下图就是一个简单的非阻塞式IO管道组成：
 
 ![non-blocking-server-1](https://github.com/javahongxi/static/blob/master/nio_06.png)
-
-(注：tomcat的Acceptor是阻塞的；对于ServerSocketChannel/SocketChannel，Selector是可选的，当Channel+Selector组合使用时，必须设定blocking=false)
 
 一个组件使用 [**Selector**](http://tutorials.jenkov.com/java-nio/selectors.html) 监控 [**Channel**](http://tutorials.jenkov.com/java-nio/channels.html) 什么时候有可读数据。然后这个组件读取输入并且根据输入生成相应的输出。最后输出将会再次写入到一个Channel中。
 
