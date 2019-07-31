@@ -8,6 +8,10 @@
 
 [**https://github.com/jjenkov/java-nio-server**](https://github.com/jjenkov/java-nio-server)
 
+也可参考tomcat的NIO实现
+
+![img](https://github.com/javahongxi/static/blob/master/tomcat_01.jpeg)
+
 ## 非阻塞式IO管道(Pipelines)
 
 一个非阻塞式IO管道是由各个处理非阻塞式IO组件组成的链。其中包括读/写IO。下图就是一个简单的非阻塞式IO管道组成：
