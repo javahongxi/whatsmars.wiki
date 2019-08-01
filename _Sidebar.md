@@ -39,6 +39,7 @@
 * [[NIO DirectBuffer]]
 * [[NIO zero-copy]]
 * [[NIO Source Code]]
+* [[NIO HTTP Protocol]]
 
 **RocketMQ深入研究** 🔥
 * [[RocketMQ 吐血总结]]
