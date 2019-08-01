@@ -155,19 +155,19 @@ Netty的解决策略：
 
 下面具体看下代码，首先检测是否发生了该BUG：
 
-![img](https://github.com/javahongxi/static/blob/master/nio-bug_10.jpg)
+![img](https://github.com/javahongxi/static/blob/master/nio-bug_10.png)
 
 图2-27 epoll bug 检测
 
 一旦检测发生该BUG，则重建Selector，代码如下：
 
-![img](https://github.com/javahongxi/static/blob/master/nio-bug_11.jpg)
+![img](https://github.com/javahongxi/static/blob/master/nio-bug_11.png)
 
 图2-28 重建Selector
 
 重建完成之后，替换老的Selector，代码如下：
 
-![img](https://github.com/javahongxi/static/blob/master/nio-bug_12.jpg)
+![img](https://github.com/javahongxi/static/blob/master/nio-bug_12.png)
 
 图2-29 替换Selector
 
