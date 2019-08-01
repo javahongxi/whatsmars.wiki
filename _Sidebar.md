@@ -16,6 +16,7 @@
 * [[JUC AQS详解]]
 * [[JUC synchronized优化]]
 * [[JUC 线程和同步]]
+* [[JUC 线程状态]]
 * [[JUC 线程通信]]
 * [[JUC ThreadLocal介绍及原理]]
 * [[JUC 死锁及避免方案]]
