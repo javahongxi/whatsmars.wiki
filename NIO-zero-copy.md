@@ -67,6 +67,8 @@ Java NIO引入了用于通道的缓冲区的ByteBuffer。 ByteBuffer有三个主
 #### DirectByteBuffer
 直接内存字节缓存区，在调用ByteBuffer.allocateDirect()时使用。非堆内存，它在堆外进行内存分配，相比于堆内存，它的分配和回收速度会慢一些，但是将它写入或者从SocketChannel中读取时，由于少了一次内存复制，速度比堆内存快。即DirectByteBuffer利用了“零拷贝”。
 
+> 经验表明，ByteBuffer的最佳实践是在I/O通信线程的读写缓冲区使用DirectByteBuffer，后端业务消息的编解码模块使用HeapByteBuffer，这样组合可以达到性能最优。
+
 #### MappedByteBuffer
 在调用FileChannel.map()时使用。它是DirectByteBuffer的父类。它基本上作为OS mmap()系统调用的包装函数，以便代码直接操作映射的物理内存数据。显然MappedByteBuffer也利用了“零拷贝”。
 ```java
