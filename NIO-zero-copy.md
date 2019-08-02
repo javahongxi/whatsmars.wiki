@@ -62,13 +62,13 @@ mmap(内存映射)是一个比sendfile昂贵但优于传统I/O的方法。
 Java NIO引入了用于通道的缓冲区的ByteBuffer。 ByteBuffer有三个主要的实现：
 
 #### HeapByteBuffer
-堆内存字节缓冲区，在调用ByteBuffer.allocate()时使用。它保存在JVM的堆空间中，因此你可以获得所有优势，如GC支持和缓存优化。但是，它不是页面对齐的，这意味着如果你需要通过JNI调用本地代码，JVM会将堆内存Buffer拷贝一份到直接内存中。即HeapByteBuffer无法利用“零拷贝”。
+堆内存字节缓冲区，在调用ByteBuffer.allocate()时使用。特点是内存不是页对齐的，内存的分配和回收速度快，可以被JVM自动回收；缺点就是如果进行Socket的I/O读写，需要额外做一次内存复制，将堆内存对应的缓冲区复制到内核Channel中，性能会有一定程度的下降。即HeapByteBuffer无法利用“零拷贝”。
 
 #### DirectByteBuffer
-直接内存字节缓存区，在调用ByteBuffer.allocateDirect()时使用。JVM将使用malloc()在堆空间之外分配内存空间。因为它不是由JVM管理的，所以你的内存空间是页面对齐的，不受GC影响，这使得它成为处理本地代码的完美选择。然而，你要像C程序员一样，自己管理这个内存，必须自己分配和释放内存来防止内存泄漏。使用堆外直接内存进行读写，不需要进行字节缓冲区的二次拷贝，即DirectByteBuffer利用了“零拷贝”。
+直接内存字节缓存区，在调用ByteBuffer.allocateDirect()时使用。非堆内存，它在堆外进行内存分配，相比于堆内存，它的分配和回收速度会慢一些，但是将它写入或者从SocketChannel中读取时，由于少了一次内存复制，速度比堆内存快。即DirectByteBuffer利用了“零拷贝”。
 
 #### MappedByteBuffer
-在调用FileChannel.map()时使用。与DirectByteBuffer类似，这也是JVM堆外部的情况。它基本上作为OS mmap()系统调用的包装函数，以便代码直接操作映射的物理内存数据。显然MappedByteBuffer也利用了“零拷贝”。
+在调用FileChannel.map()时使用。DirectByteBuffer继承于MappedByteBuffer。它基本上作为OS mmap()系统调用的包装函数，以便代码直接操作映射的物理内存数据。显然MappedByteBuffer也利用了“零拷贝”。
 ```java
     /**
      * Maps a region of this channel's file directly into memory.
