@@ -29,7 +29,7 @@ RocketMQ `NettyRemotingServer`
                     @Override
                     public void initChannel(SocketChannel ch) throws Exception {
                         ch.pipeline()
-                            // DefaultEventExecutorGroup
+                            // worker2
                             // defaultEventExecutorGroup用于执行pipeline里的channelHandlers
                             // 如果没有设置defaultEventExecutorGroup，则用workerGroup执行
                             .addLast(defaultEventExecutorGroup, HANDSHAKE_HANDLER_NAME,
@@ -46,7 +46,7 @@ RocketMQ `NettyRemotingServer`
                 });
 ```
 
- 
+boss,worker,worker2实质都用的是 `MultithreadEventExecutorGroup`, 其维护的nThreads个executor都是`ThreadPerTaskExecutor`
 ```java
 protected MultithreadEventExecutorGroup(int nThreads, Executor executor, Object... args) {
     if (nThreads <= 0) {
@@ -71,7 +71,6 @@ protected MultithreadEventExecutorGroup(int nThreads, Executor executor, Object.
         } finally {
 ```
 
-**注意理解 `ThreadPerTaskExecutor`**
 
 **第二个概念是每个NioEventLoop都绑定了一个Selector**，所以在Netty4的线程模型中，是由多个Selecotr在监听IO就绪事件。而Channel注册到Selector。
 
