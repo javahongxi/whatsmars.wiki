@@ -42,6 +42,9 @@
 * [[NIO HTTP Protocol]]
 * [[NIO epoll bug]]
 
+**Netty**
+* [[Netty 线程模型]]
+
 **RocketMQ深入研究** 🔥
 * [[RocketMQ 吐血总结]]
 * [[RocketMQ vs. kafka]]
