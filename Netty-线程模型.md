@@ -71,7 +71,7 @@ protected MultithreadEventExecutorGroup(int nThreads, Executor executor, Object.
         } finally {
 ```
 
-注意理解 `ThreadPerTaskExecutor`
+**注意理解 `ThreadPerTaskExecutor`**
 
 **第二个概念是每个NioEventLoop都绑定了一个Selector**，所以在Netty4的线程模型中，是由多个Selecotr在监听IO就绪事件。而Channel注册到Selector。
 
