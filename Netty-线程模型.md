@@ -1,6 +1,6 @@
 线程模型是Netty的核心设计，设计地很巧妙，之前项目中有一块处理并发的设计和Netty的Eventloop单线程设计类似，效果得到了实证。
 
-Netty4的类层次结构和之前的版本变化很大，网上也有很多文章写Netty的线程模型，Reactor模式，比如这篇http://blog.csdn.net/xiaolang85/article/details/37873059， 应该是引自《Netty权威指南》，写得比较全面，但是有几个关键的概念没讲清楚。
+Netty4的类层次结构和之前的版本变化很大，网上也有很多文章写Netty的线程模型，Reactor模式，但是有几个关键的概念大都没讲清楚。
 
 这篇文章只讲Netty4线程模型最重要的几个关键点
 
