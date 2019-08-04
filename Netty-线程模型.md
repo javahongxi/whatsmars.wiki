@@ -4,7 +4,7 @@ Netty4的类层次结构和之前的版本变化很大，网上也有很多文�
 
 这篇文章只讲Netty4线程模型最重要的几个关键点
 
-第一个概念是如何理解NioEventLoop和NioEventLoopGroup：NioEventLoop实际上就是工作线程，可以直接理解为一个线程。NioEventLoopGroup是一个线程池，线程池中的线程就是NioEventLoop。Netty设计这几个类的时候，层次结构挺复杂，反而让人迷惑。
+**第一个概念是如何理解NioEventLoop和NioEventLoopGroup**：NioEventLoop实际上就是工作线程，可以直接理解为一个线程。NioEventLoopGroup是一个线程池，线程池中的线程就是NioEventLoop。Netty设计这几个类的时候，层次结构挺复杂，反而让人迷惑。
 
 还有一个让人迷惑的地方是，创建ServerBootstrap时，要传递两个NioEventLoopGroup线程池，一个叫bossGroup,一个叫workGroup。《Netty权威指南》里只说了bossGroup是用来处理TCP连接请求的，workGroup是来处理IO事件的。
 
@@ -71,8 +71,9 @@ protected MultithreadEventExecutorGroup(int nThreads, Executor executor, Object.
         } finally {
 ```
 
+注意理解 `ThreadPerTaskExecutor`
 
-第二个概念是每个NioEventLoop都绑定了一个Selector，所以在Netty4的线程模型中，是由多个Selecotr在监听IO就绪事件。而Channel注册到Selector。
+**第二个概念是每个NioEventLoop都绑定了一个Selector**，所以在Netty4的线程模型中，是由多个Selecotr在监听IO就绪事件。而Channel注册到Selector。
 
 举个例子，比如有100万个连接连到服务器端。平时的写法可能是1个Selector线程监听所有的IO就绪事件，1个Selector面对100万个连接(Channel)。
 
@@ -90,7 +91,7 @@ public final class NioEventLoop extends SingleThreadEventLoop {
 ```
 
 
-第三个概念是一个Channel绑定一个NioEventLoop，相当于一个连接绑定一个线程，这个连接所有的ChannelHandler都是在一个线程中执行的，避免的多线程干扰。更重要的是ChannelPipline链表必须严格按照顺序执行的。单线程的设计能够保证ChannelHandler的顺序执行。
+**第三个概念是一个Channel绑定一个NioEventLoop**，相当于一个连接绑定一个线程，这个连接所有的ChannelHandler都是在一个线程中执行的，避免的多线程干扰。更重要的是ChannelPipline链表必须严格按照顺序执行的。单线程的设计能够保证ChannelHandler的顺序执行。
 
 ```java
 public interface Channel extends AttributeMap, Comparable<Channel> {
@@ -101,7 +102,7 @@ public interface Channel extends AttributeMap, Comparable<Channel> {
 ```
 
 
-第四个概念是一个NioEventLoop的selector可以被多个Channel注册，也就是说多个Channel共享一个EventLoop。EventLoop的Selecctor对这些Channel进行检查。
+**第四个概念是一个NioEventLoop的selector可以被多个Channel注册**，也就是说多个Channel共享一个EventLoop。EventLoop的Selecctor对这些Channel进行检查。
 
 这段代码展示了线程池如何给Channel分配EventLoop,是根据Channel个数取模
 
