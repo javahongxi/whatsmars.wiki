@@ -39,7 +39,7 @@
 * [[NIO epoll bug]]
 * [[Reflection 基础]]
 * [[Reflection 动态代理]]
-* [[设计模式典型按理]]
+* [[设计模式典型案例]]
 
 **Netty**
 * [[Netty 线程模型]]
