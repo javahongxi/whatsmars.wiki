@@ -59,13 +59,16 @@
 * [[Dubbo 负载均衡]]
 * [[Dubbo 服务调用过程]]
 
+**Redis**
+* [[Redis 线程模型]]
+* [[Redis 客户端简单封装]]
+
 **其他**
 * [[Dubbo 框架设计]]
 * [[Dubbo 优雅停机]]
 * [[dubbo-spring-boot-starter使用指南]]
 * [[rocketmq-spring-boot-starter使用指南]]
 * [[Mybatis multi-database in spring-boot 2]]
-* [[Redis 客户端简单封装]]
 * [[RocketMQ 客户端简单封装]]
 * [[Otter 入门]]
 
