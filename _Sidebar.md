@@ -62,6 +62,8 @@
 **Redis**
 * [[Redis 线程模型]]
 * [[Redis 客户端简单封装]]
+* [[Redis Cluster 原理]]
+* [[Redis 复制]]
 
 **其他**
 * [[Dubbo 框架设计]]
