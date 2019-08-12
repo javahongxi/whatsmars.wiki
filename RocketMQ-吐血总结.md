@@ -79,4 +79,4 @@ topicRouteData = this.mQClientAPIImpl.getDefaultTopicRouteInfoFromNameServer(def
 - [RocketMQ架构模块解析](https://blog.csdn.net/javahongxi/article/details/72956608)
 - [RocketMQ高并发读写](https://blog.csdn.net/javahongxi/article/details/72956619)
 - [RocketMQ消费失败重试深入分析](http://ju.outofmemory.cn/entry/343946)
-- [《RocketMQ实战与原理解析》](https://book.douban.com/subject/30246992/) `douban.com`
+- [《RocketMQ技术内幕：RocketMQ架构设计与实现原理》](https://e.jd.com/30446645.html)
