@@ -241,7 +241,7 @@ AQS理解
 
 
 ```java
-		/**
+    /**
      * Acquires in exclusive mode, ignoring interrupts.  Implemented
      * by invoking at least once {@link #tryAcquire},
      * returning on success.  Otherwise the thread is queued, possibly
@@ -259,7 +259,7 @@ AQS理解
             selfInterrupt();
     }
 
-		/**
+    /**
      * Creates and enqueues node for current thread and given mode.
      *
      * @param mode Node.EXCLUSIVE for exclusive, Node.SHARED for shared
@@ -280,7 +280,7 @@ AQS理解
         return node;
     }
 
-		/**
+    /**
      * Inserts node into queue, initializing if necessary. See picture above.
      * @param node the node to insert
      * @return node's predecessor
@@ -301,7 +301,7 @@ AQS理解
         }
     }
 
-		/**
+    /**
      * Acquires in exclusive uninterruptible mode for thread already in
      * queue. Used by condition wait methods as well as acquire.
      *
@@ -331,7 +331,7 @@ AQS理解
         }
     }
 
-		/**
+    /**
      * Checks and updates status for a node that failed to acquire.
      * Returns true if thread should block. This is the main signal
      * control in all acquire loops.  Requires that pred == node.prev.
@@ -368,7 +368,7 @@ AQS理解
         return false;
     }
 
-		/**
+    /**
      * Convenience method to park and then check if interrupted
      *
      * @return {@code true} if interrupted
@@ -438,7 +438,7 @@ AQS理解
 
 
 ```java
-				/**
+	/**
          * Implements interruptible condition wait.
          * <ol>
          * <li> If current thread is interrupted, throw InterruptedException.
@@ -470,7 +470,7 @@ AQS理解
                 reportInterruptAfterWait(interruptMode);
         }
 
-				/**
+	/**
          * Adds a new waiter to wait queue.
          * @return its new wait node
          */
@@ -490,7 +490,7 @@ AQS理解
             return node;
         }
 
-		/**
+    /**
      * Invokes release with current state value; returns saved state.
      * Cancels node and throws exception on failure.
      * @param node the condition node for this wait
@@ -512,7 +512,7 @@ AQS理解
         }
     }
 
-		/**
+    /**
      * Returns true if a node, always one that was initially placed on
      * a condition queue, is now waiting to reacquire on sync queue.
      * @param node the node
@@ -534,7 +534,7 @@ AQS理解
         return findNodeFromTail(node);
     }
 
-		/**
+    /**
      * Returns true if node is on sync queue by searching backwards from tail.
      * Called only when needed by isOnSyncQueue.
      * @return true if present
@@ -554,7 +554,7 @@ AQS理解
 
 
 ```java
-				/**
+	/**
          * Moves the longest-waiting thread, if one exists, from the
          * wait queue for this condition to the wait queue for the
          * owning lock.
@@ -570,7 +570,7 @@ AQS理解
                 doSignal(first);
         }
 
-				/**
+	/**
          * Removes and transfers nodes until hit non-cancelled one or
          * null. Split out from signal in part to encourage compilers
          * to inline the case of no waiters.
@@ -585,7 +585,7 @@ AQS理解
                      (first = firstWaiter) != null);
         }
 
-		/**
+    /**
      * Transfers a node from a condition queue onto sync queue.
      * Returns true if successful.
      * @param node the node
@@ -616,7 +616,7 @@ AQS理解
 
 
 ```java
-				/**
+	/**
          * Moves all threads from the wait queue for this condition to
          * the wait queue for the owning lock.
          *
@@ -631,7 +631,7 @@ AQS理解
                 doSignalAll(first);
         }
 
-				/**
+	/**
          * Removes and transfers all nodes.
          * @param first (non-null) the first node on condition queue
          */
