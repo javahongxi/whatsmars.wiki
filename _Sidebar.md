@@ -1,7 +1,6 @@
 **首页**
 * [[HOME]]
 * [[BLOGS and BOOKS]]
-* [[PROJECTS]]
 
 **Java核心技术** 🔥
 * [[JUC JMM与线程安全]]
