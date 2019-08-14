@@ -66,6 +66,7 @@
 * [[Redis Cluster 原理]]
 * [[Redis 复制]]
 * [[Redis 持久化]]
+* [[Redis 缓存穿透]]
 
 **其他**
 * [[Dubbo 框架设计]]
