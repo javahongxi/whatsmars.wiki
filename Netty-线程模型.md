@@ -103,8 +103,6 @@ public interface Channel extends AttributeMap, Comparable<Channel> {
 
 **第四个概念是一个NioEventLoop的selector可以被多个Channel注册**，也就是说多个Channel共享一个EventLoop。EventLoop的Selecctor对这些Channel进行检查。
 
-这段代码展示了线程池如何给Channel分配EventLoop,是根据Channel个数取模
-
 ```java
     private static final class GenericEventExecutorChooser implements EventExecutorChooser {
         private final AtomicInteger idx = new AtomicInteger();
