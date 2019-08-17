@@ -106,40 +106,19 @@ public interface Channel extends AttributeMap, Comparable<Channel> {
 这段代码展示了线程池如何给Channel分配EventLoop,是根据Channel个数取模
 
 ```java
-public EventExecutor next() {
-    return children[Math.abs(childIndex.getAndIncrement() % children.length)];
-}
+    private static final class GenericEventExecutorChooser implements EventExecutorChooser {
+        private final AtomicInteger idx = new AtomicInteger();
+        private final EventExecutor[] executors;
 
-private void processSelectedKeysOptimized(SelectionKey[] selectedKeys) {
-    for (int i = 0;; i ++) {
-        // 逐个处理注册的Channel
-        final SelectionKey k = selectedKeys[i];
-        if (k == null) {
-            break;
+        GenericEventExecutorChooser(EventExecutor[] executors) {
+            this.executors = executors;
         }
-        
-        final Object a = k.attachment();
- 
-        if (a instanceof AbstractNioChannel) {
-            processSelectedKey(k, (AbstractNioChannel) a);
-        } else {
-            @SuppressWarnings("unchecked")
-            NioTask<SelectableChannel> task = (NioTask<SelectableChannel>) a;
-            processSelectedKey(k, task);
-        }
- 
-        if (needsToSelectAgain) {
-            selectAgain();
-            // Need to flip the optimized selectedKeys to get the right reference to the array
-            // and reset the index to -1 which will then set to 0 on the for loop
-            // to start over again.
-            //
-            // See https://github.com/netty/netty/issues/1523
-            selectedKeys = this.selectedKeys.flip();
-            i = -1;
+
+        @Override
+        public EventExecutor next() {
+            return executors[Math.abs(idx.getAndIncrement() % executors.length)];
         }
     }
-}
 ```
 
 
