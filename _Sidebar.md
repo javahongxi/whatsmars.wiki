@@ -42,7 +42,7 @@
 * [[Reflection 动态代理]]
 * [[设计模式典型案例]]
 
-**Netty**
+**Netty** 🔥
 * [[Netty 线程模型]]
 * [[Java读源码之Netty深入剖析]]
 
@@ -50,7 +50,7 @@
 * [[RocketMQ 吐血总结]]
 * [[RocketMQ vs. kafka]]
 
-**Dubbo源码导读** 🔥
+**Dubbo源码导读**
 * [[Dubbo SPI]]
 * [[Dubbo 自适应拓展机制]]
 * [[Dubbo 服务导出]]
