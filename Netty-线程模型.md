@@ -104,18 +104,39 @@ public interface Channel extends AttributeMap, Comparable<Channel> {
 **第四个概念是一个NioEventLoop的selector可以被多个Channel注册**，也就是说多个Channel共享一个EventLoop。EventLoop的Selecctor对这些Channel进行检查。
 
 ```java
-    private static final class GenericEventExecutorChooser implements EventExecutorChooser {
-        private final AtomicInteger idx = new AtomicInteger();
-        private final EventExecutor[] executors;
+    public final ChannelPipeline addLast(EventExecutorGroup group, String name, ChannelHandler handler) {
+        final AbstractChannelHandlerContext newCtx;
+        synchronized (this) {
+            checkMultiplicity(handler);
 
-        GenericEventExecutorChooser(EventExecutor[] executors) {
-            this.executors = executors;
-        }
+            newCtx = newContext(group, filterName(name, handler), handler);
 
-        @Override
-        public EventExecutor next() {
-            return executors[Math.abs(idx.getAndIncrement() % executors.length)];
+            addLast0(newCtx);
+
+            // If the registered is false it means that the channel was not registered on an eventloop yet.
+            // In this case we add the context to the pipeline and add a task that will call
+            // ChannelHandler.handlerAdded(...) once the channel is registered.
+            if (!registered) {
+                newCtx.setAddPending();
+                callHandlerCallbackLater(newCtx, true);
+                return this;
+            }
+            
+            // NioEventLoop or DefaultEventExecutor
+            EventExecutor executor = newCtx.executor();
+            if (!executor.inEventLoop()) {
+                newCtx.setAddPending();
+                executor.execute(new Runnable() {
+                    @Override
+                    public void run() {
+                        callHandlerAdded0(newCtx);
+                    }
+                });
+                return this;
+            }
         }
+        callHandlerAdded0(newCtx);
+        return this;
     }
 ```
 
