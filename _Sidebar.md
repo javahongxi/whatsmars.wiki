@@ -44,6 +44,7 @@
 
 **Netty**
 * [[Netty 线程模型]]
+* [[Java读源码之Netty深入剖析]]
 
 **RocketMQ深入研究** 🔥
 * [[RocketMQ 吐血总结]]
