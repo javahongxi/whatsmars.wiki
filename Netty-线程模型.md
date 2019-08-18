@@ -103,6 +103,7 @@ public interface Channel extends AttributeMap, Comparable<Channel> {
 
 **第四个概念是一个NioEventLoop的selector可以被多个Channel注册**，也就是说多个Channel共享一个EventLoop。EventLoop的Selecctor对这些Channel进行检查。
 
+`ChannelPipeline`
 ```java
     public final ChannelPipeline addLast(EventExecutorGroup group, String name, ChannelHandler handler) {
         final AbstractChannelHandlerContext newCtx;
@@ -137,6 +138,27 @@ public interface Channel extends AttributeMap, Comparable<Channel> {
         }
         callHandlerAdded0(newCtx);
         return this;
+    }
+```
+`ServerBootstrapAcceptor`
+```java
+    AbstractChannel.this.eventLoop = eventLoop;
+
+    if (eventLoop.inEventLoop()) {
+        register0(promise);
+    } else {
+        try {
+            // 每个eventLoop第一次会利用ThreadPerTaskExecutor创建线程
+            // 之后再拿到此eventLoop时，inEventLoop()就为true了
+            eventLoop.execute(new Runnable() {
+                @Override
+                public void run() {
+                    register0(promise);
+                }
+            });
+        } catch (Throwable t) {
+                    //
+        }
     }
 ```
 
