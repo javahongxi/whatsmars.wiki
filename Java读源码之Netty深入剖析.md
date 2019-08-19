@@ -13,3 +13,4 @@ https://coding.imooc.com/learn/list/230.html
 1. 不同大小的内存是如何进行分配的
 1. 解码器抽象的解码过程
 1. Netty里面有哪些拆箱即用的解码器
+1. 如何把对象变成字节流，最终写到socket底层？
