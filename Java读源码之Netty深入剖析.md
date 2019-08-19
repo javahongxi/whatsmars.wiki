@@ -14,3 +14,6 @@ https://coding.imooc.com/learn/list/230.html
 1. 解码器抽象的解码过程
 1. Netty里面有哪些拆箱即用的解码器
 1. 如何把对象变成字节流，最终写到socket底层？
+1. Netty性能优化工具类
+1. Netty设计模式应用
+1. 单机百万连接调优
