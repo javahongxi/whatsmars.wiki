@@ -5,3 +5,6 @@ https://coding.imooc.com/learn/list/230.html
 1. Netty如何保证异步串行无锁化？
 1. Netty是在哪里检测有新连接接入的？
 1. 新连接是怎样注册到NioEventLoop线程的？
+1. Netty是如何判断ChannelHandler类型的？
+1. 对于ChannelHandler的添加应该遵循什么样的顺序？
+1. 用户手动触发事件传播，不同的触发方式有什么样的区别？
