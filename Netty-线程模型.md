@@ -148,8 +148,6 @@ public interface Channel extends AttributeMap, Comparable<Channel> {
         register0(promise);
     } else {
         try {
-            // 每个eventLoop第一次会利用ThreadPerTaskExecutor创建线程
-            // 之后再拿到此eventLoop时，inEventLoop()就为true了
             eventLoop.execute(new Runnable() {
                 @Override
                 public void run() {
