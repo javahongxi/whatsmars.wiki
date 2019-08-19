@@ -169,4 +169,4 @@ public interface Channel extends AttributeMap, Comparable<Channel> {
 
 下面这张图，基本能说清楚。
 
-![img](https://github.com/javahongxi/static/blob/master/netty_01.png)
+![img](https://github.com/javahongxi/static/blob/master/netty_02.png)
