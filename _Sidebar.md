@@ -49,6 +49,7 @@
 **RocketMQ深入研究** 🔥
 * [[RocketMQ 吐血总结]]
 * [[RocketMQ vs. kafka]]
+* [[RocketMQ 源码导读]]
 
 **Dubbo源码导读**
 * [[Dubbo SPI]]
