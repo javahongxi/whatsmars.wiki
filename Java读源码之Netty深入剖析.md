@@ -12,3 +12,5 @@ https://coding.imooc.com/learn/list/230.html
 1. channelRead事件的传播
 1. 何为outBound事件以及ChannelOutboundHandler
 1. write事件的传播
+1. 异常的触发链
+1. 异常处理的最佳实践
