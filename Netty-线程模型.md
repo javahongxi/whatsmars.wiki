@@ -242,12 +242,12 @@ NioEventLoop extends SingleThreadEventLoop extends SingleThreadEventExecutor <br
             // channel注册selector时传了attachment
             final Object a = k.attachment();
 
-            if (a instanceof AbstractNioChannel) { // OP_ACCEPT
-                processSelectedKey(k, (AbstractNioChannel) a);
-            } else { // OP_READ | OP_WRITE
+            if (a instanceof AbstractNioChannel) {
+                processSelectedKey(k, (AbstractNioChannel) a); // 接下来看这里
+            } else {
                 @SuppressWarnings("unchecked")
                 NioTask<SelectableChannel> task = (NioTask<SelectableChannel>) a;
-                processSelectedKey(k, task);
+                processSelectedKey(k, task); // 接下来看这里
             }
 
             if (needsToSelectAgain) {
@@ -300,7 +300,7 @@ NioEventLoop extends SingleThreadEventLoop extends SingleThreadEventExecutor <br
             // Also check for readOps of 0 to workaround possible JDK bug which may otherwise lead
             // to a spin loop
             if ((readyOps & (SelectionKey.OP_READ | SelectionKey.OP_ACCEPT)) != 0 || readyOps == 0) {
-                unsafe.read();
+                unsafe.read(); // 接下来看这里
             }
         } catch (CancelledKeyException ignored) {
             unsafe.close(unsafe.voidPromise());
@@ -310,7 +310,7 @@ NioEventLoop extends SingleThreadEventLoop extends SingleThreadEventExecutor <br
     private static void processSelectedKey(SelectionKey k, NioTask<SelectableChannel> task) {
         int state = 0;
         try {
-            task.channelReady(k.channel(), k);
+            task.channelReady(k.channel(), k); // 接下来看这里
             state = 1;
         } catch (Exception e) {
             k.cancel();
@@ -373,18 +373,5 @@ NioEventLoop extends SingleThreadEventLoop extends SingleThreadEventExecutor <br
         afterRunningAllTasks();
         this.lastExecutionTime = lastExecutionTime;
         return true;
-    }
-```
-
-```java
-    /**
-     * Try to execute the given {@link Runnable} and just log if it throws a {@link Throwable}.
-     */
-    protected static void safeExecute(Runnable task) {
-        try {
-            task.run();
-        } catch (Throwable t) {
-            logger.warn("A task raised an exception. Task: {}", task, t);
-        }
     }
 ```
