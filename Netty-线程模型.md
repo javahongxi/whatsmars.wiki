@@ -59,6 +59,8 @@ protected MultithreadEventExecutorGroup(int nThreads, Executor executor, Object.
 }
 ```
 
+![img](https://github.com/javahongxi/static/blob/master/netty_03.png)
+
 ![img](https://github.com/javahongxi/static/blob/master/netty_02.png)
 
 `ServerBootstrap` (main线程)
