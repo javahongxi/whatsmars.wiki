@@ -81,7 +81,7 @@ protected MultithreadEventExecutorGroup(int nThreads, Executor executor, Object.
         synchronized (childAttrs) {
             currentChildAttrs = childAttrs.entrySet().toArray(newAttrArray(0));
         }
-        // ChannelInitializer的特点是执行initChannel后会随即被删除
+        // ChannelInitializer的特点是执行initChannel后会随即从pipeline删除
         p.addLast(new ChannelInitializer<Channel>() {
             @Override
             public void initChannel(final Channel ch) throws Exception {
