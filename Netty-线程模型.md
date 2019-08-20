@@ -101,64 +101,6 @@ public interface Channel extends AttributeMap, Comparable<Channel> {
 
 **第四个概念是一个NioEventLoop的selector可以被多个Channel注册**，也就是说多个Channel共享一个EventLoop。EventLoop的Selecctor对这些Channel进行检查。
 
-`ChannelPipeline`
-```java
-    public final ChannelPipeline addLast(EventExecutorGroup group, String name, ChannelHandler handler) {
-        final AbstractChannelHandlerContext newCtx;
-        synchronized (this) {
-            checkMultiplicity(handler);
-
-            newCtx = newContext(group, filterName(name, handler), handler);
-
-            addLast0(newCtx);
-
-            // If the registered is false it means that the channel was not registered on an eventloop yet.
-            // In this case we add the context to the pipeline and add a task that will call
-            // ChannelHandler.handlerAdded(...) once the channel is registered.
-            if (!registered) {
-                newCtx.setAddPending();
-                callHandlerCallbackLater(newCtx, true);
-                return this;
-            }
-            
-            // NioEventLoop or DefaultEventExecutor
-            EventExecutor executor = newCtx.executor();
-            if (!executor.inEventLoop()) {
-                newCtx.setAddPending();
-                executor.execute(new Runnable() {
-                    @Override
-                    public void run() {
-                        callHandlerAdded0(newCtx);
-                    }
-                });
-                return this;
-            }
-        }
-        callHandlerAdded0(newCtx);
-        return this;
-    }
-```
-`AbstractChannel`
-```java
-    AbstractChannel.this.eventLoop = eventLoop;
-
-    if (eventLoop.inEventLoop()) {
-        register0(promise);
-    } else {
-        try {
-            eventLoop.execute(new Runnable() {
-                @Override
-                public void run() {
-                    register0(promise);
-                }
-            });
-        } catch (Throwable t) {
-                    //
-        }
-    }
-```
-
-
 理解了这4个概念之后就对Netty4的线程模型有了清楚的认识：
 
 在监听一个端口的情况下，一个NioEventLoop通过一个NioServerSocketChannel监听端口，处理TCP连接。后端多个工作线程NioEventLoop处理IO事件。每个Channel绑定一个NioEventLoop线程，1个NioEventLoop线程关联一个selector来为多个注册到它的Channel监听IO就绪事件。NioEventLoop是单线程执行，保证Channel的pipline在单线程中执行，保证了ChannelHandler的执行顺序。
@@ -166,3 +108,43 @@ public interface Channel extends AttributeMap, Comparable<Channel> {
 下面这张图，基本能说清楚。
 
 ![img](https://github.com/javahongxi/static/blob/master/netty_02.png)
+
+`ServerBootstrap` (main线程)
+```java
+    @Override
+    void init(Channel channel) throws Exception {
+        // ...
+
+        ChannelPipeline p = channel.pipeline();
+
+        final EventLoopGroup currentChildGroup = childGroup;
+        final ChannelHandler currentChildHandler = childHandler;
+        final Entry<ChannelOption<?>, Object>[] currentChildOptions;
+        final Entry<AttributeKey<?>, Object>[] currentChildAttrs;
+        synchronized (childOptions) {
+            currentChildOptions = childOptions.entrySet().toArray(newOptionArray(0));
+        }
+        synchronized (childAttrs) {
+            currentChildAttrs = childAttrs.entrySet().toArray(newAttrArray(0));
+        }
+        // ChannelInitializer的特点是执行initChannel后会随即被删除
+        p.addLast(new ChannelInitializer<Channel>() {
+            @Override
+            public void initChannel(final Channel ch) throws Exception {
+                final ChannelPipeline pipeline = ch.pipeline();
+                ChannelHandler handler = config.handler();
+                if (handler != null) {
+                    pipeline.addLast(handler);
+                }
+                // 服务端channel的eventLoop去执行如下task，接下来我们关注eventLoop.execute(Runnable task)是怎么执行的
+                ch.eventLoop().execute(new Runnable() {
+                    @Override
+                    public void run() {
+                        pipeline.addLast(new ServerBootstrapAcceptor(
+                                ch, currentChildGroup, currentChildHandler, currentChildOptions, currentChildAttrs));
+                    }
+                });
+            }
+        });
+    }
+```
