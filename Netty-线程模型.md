@@ -1,17 +1,3 @@
-线程模型是Netty的核心设计，设计地很巧妙，之前项目中有一块处理并发的设计和Netty的Eventloop单线程设计类似，效果得到了实证。
-
-Netty4的类层次结构和之前的版本变化很大，网上也有很多文章写Netty的线程模型，Reactor模式，但是有几个关键的概念大都没讲清楚。
-
-这篇文章只讲Netty4线程模型最重要的几个关键点
-
-**第一个概念是如何理解NioEventLoop和NioEventLoopGroup**：NioEventLoop实际上就是工作线程，可以直接理解为一个线程。NioEventLoopGroup是一个线程池，线程池中的线程就是NioEventLoop。Netty设计这几个类的时候，层次结构挺复杂，反而让人迷惑。
-
-还有一个让人迷惑的地方是，创建ServerBootstrap时，要传递两个NioEventLoopGroup线程池，一个叫bossGroup,一个叫workGroup。《Netty权威指南》里只说了bossGroup是用来处理TCP连接请求的，workGroup是来处理IO事件的。
-
-这么说是没错，但是没说清楚bossGroup具体如何处理TCP请求的。实际上bossGroup中有多个NioEventLoop线程，每个NioEventLoop绑定一个端口，也就是说，如果程序只需要监听1个端口的话，bossGroup里面只需要有一个NioEventLoop线程就行了。
-
-在上一篇文章介绍服务器端绑定的过程中，我们看到最后是NioServerSocketChannel封装的Java的ServerSocketChannel执行了绑定，并且执行accept()方法来创建客户端SocketChannel的连接。一个端口只需要一个NioServerSocketChannel即可。
-
 RocketMQ `NettyRemotingServer`
 ```java
     ServerBootstrap childHandler =
@@ -67,45 +53,11 @@ protected MultithreadEventExecutorGroup(int nThreads, Executor executor, Object.
             // TODO: Think about if this is a good exception type
             throw new IllegalStateException("failed to create a child event loop", e);
         } finally {
+            // ...
+        }
+    }
+}
 ```
-
-
-**第二个概念是每个NioEventLoop都绑定了一个Selector**，所以在Netty4的线程模型中，是由多个Selecotr在监听IO就绪事件。而Channel注册到Selector。
-
-举个例子，比如有100万个连接连到服务器端。平时的写法可能是1个Selector线程监听所有的IO就绪事件，1个Selector面对100万个连接(Channel)。
-
-而如果使用了1000个NioEventLoop的线程池来说，1000个Selector面对100万个连接，每个Selector只需要关注1000个连接(Channel)
-
-```java
-public final class NioEventLoop extends SingleThreadEventLoop {
-    /**
-     * The NIO {@link Selector}.
-     */
-    Selector selector;
-    private SelectedSelectionKeySet selectedKeys;
- 
-    private final SelectorProvider provider;
-```
-
-
-**第三个概念是一个Channel绑定一个NioEventLoop**，相当于一个连接绑定一个线程，这个连接所有的ChannelHandler都是在一个线程中执行的，避免的多线程干扰。更重要的是ChannelPipline链表必须严格按照顺序执行的。单线程的设计能够保证ChannelHandler的顺序执行。
-
-```java
-public interface Channel extends AttributeMap, Comparable<Channel> {
-/**
- * Return the {@link EventLoop} this {@link Channel} was registered too.
- */
-    EventLoop eventLoop();
-```
-
-
-**第四个概念是一个NioEventLoop的selector可以被多个Channel注册**，也就是说多个Channel共享一个EventLoop。EventLoop的Selecctor对这些Channel进行检查。
-
-理解了这4个概念之后就对Netty4的线程模型有了清楚的认识：
-
-在监听一个端口的情况下，一个NioEventLoop通过一个NioServerSocketChannel监听端口，处理TCP连接。后端多个工作线程NioEventLoop处理IO事件。每个Channel绑定一个NioEventLoop线程，1个NioEventLoop线程关联一个selector来为多个注册到它的Channel监听IO就绪事件。NioEventLoop是单线程执行，保证Channel的pipline在单线程中执行，保证了ChannelHandler的执行顺序。
-
-下面这张图，基本能说清楚。
 
 ![img](https://github.com/javahongxi/static/blob/master/netty_02.png)
 
@@ -147,4 +99,130 @@ public interface Channel extends AttributeMap, Comparable<Channel> {
             }
         });
     }
+```
+NioEventLoop extends SingleThreadEventLoop extends SingleThreadEventExecutor <br>
+`SingleThreadEventExecutor` implements Executor
+```java
+    private final Queue<Runnable> taskQueue;
+
+    private volatile Thread thread;
+    
+    private final Executor executor; // ThreadPerTaskExecutor
+
+    @Override
+    public void execute(Runnable task) {
+        if (task == null) {
+            throw new NullPointerException("task");
+        }
+
+        boolean inEventLoop = inEventLoop();
+        addTask(task); // taskQueue
+        if (!inEventLoop) {
+            startThread(); // 接下来看这个
+            if (isShutdown() && removeTask(task)) {
+                reject();
+            }
+        }
+
+        if (!addTaskWakesUp && wakesUpForTask(task)) {
+            wakeup(inEventLoop);
+        }
+    }
+```
+
+```java
+    private void doStartThread() {
+        assert thread == null;
+        // ThreadPerTaskExecutor
+        executor.execute(new Runnable() {
+            @Override
+            public void run() {
+                // 当前线程即ThreadPerTaskExecutor创建的线程
+                thread = Thread.currentThread();
+                if (interrupted) {
+                    thread.interrupt();
+                }
+
+                boolean success = false;
+                updateLastExecutionTime();
+                try {
+                    SingleThreadEventExecutor.this.run(); // 接下来看这个
+                    success = true;
+                } catch (Throwable t) {
+                    logger.warn("Unexpected exception from an event executor: ", t);
+                } finally {
+                    // ...
+                }
+            }
+        });
+    }
+```
+
+`NioEventLoop`
+```java
+    @Override
+    protected void run() {
+        for (;;) {
+            try {
+                // 我们以为是select()，其实可能是selectNow()，前者阻塞，后者非阻塞
+                switch (selectStrategy.calculateStrategy(selectNowSupplier, hasTasks())) {
+                    case SelectStrategy.CONTINUE: // -2
+                        continue;
+
+                    case SelectStrategy.BUSY_WAIT: // -3
+                        // fall-through to SELECT since the busy-wait is not supported with NIO
+
+                    case SelectStrategy.SELECT: // -1
+                        select(wakenUp.getAndSet(false));
+
+                        if (wakenUp.get()) {
+                            selector.wakeup();
+                        }
+                    default:
+                }
+                // 当hasTasks()为true时，以上case都不满足，直接走到这里
+                cancelledKeys = 0;
+                needsToSelectAgain = false;
+                final int ioRatio = this.ioRatio;
+                if (ioRatio == 100) {
+                    try {
+                        processSelectedKeys();
+                    } finally {
+                        // Ensure we always run tasks.
+                        runAllTasks();
+                    }
+                } else { // 默认
+                    final long ioStartTime = System.nanoTime();
+                    try {
+                        processSelectedKeys(); // 接下来看这里
+                    } finally {
+                        // Ensure we always run tasks.
+                        final long ioTime = System.nanoTime() - ioStartTime;
+                        runAllTasks(ioTime * (100 - ioRatio) / ioRatio); // 接下来看这里
+                    }
+                }
+            } catch (Throwable t) {
+                handleLoopException(t);
+            }
+            // ...
+        }
+    }
+```
+
+`DefaultSelectStrategy`
+```java
+    @Override
+    public int calculateStrategy(IntSupplier selectSupplier, boolean hasTasks) throws Exception {
+        return hasTasks ? selectSupplier.get() : SelectStrategy.SELECT; // 显然有task时返回值 >= 0
+    }
+```
+
+`NioEventLoop`
+```java
+    private final IntSupplier selectNowSupplier = new IntSupplier() {
+        @Override
+        public int get() throws Exception {
+            return selectNow(); // >= 0
+        }
+    };
 ```
