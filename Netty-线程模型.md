@@ -455,6 +455,8 @@ protected MultithreadEventExecutorGroup(int nThreads, Executor executor, Object.
                 int size = readBuf.size();
                 for (int i = 0; i < size; i ++) {
                     readPending = false;
+                    // 此处的pipeline是服务端channel的
+                    // 传播channelRead事件触发acceptorHandler的channelRead方法
                     pipeline.fireChannelRead(readBuf.get(i));
                 }
                 readBuf.clear();
