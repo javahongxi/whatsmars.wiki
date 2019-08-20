@@ -454,7 +454,7 @@ protected MultithreadEventExecutorGroup(int nThreads, Executor executor, Object.
 
         try {
             if (ch != null) {
-                buf.add(new NioSocketChannel(this, ch));
+                buf.add(new NioSocketChannel(this, ch)); // 构造NioSocketChannel
                 return 1;
             }
         } catch (Throwable t) {
