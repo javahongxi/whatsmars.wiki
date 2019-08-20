@@ -116,7 +116,7 @@ NioEventLoop extends SingleThreadEventLoop extends SingleThreadEventExecutor <br
         }
 
         // this.thread == Thread.currentThread()
-        // 第一次为false，以为刚开始thread为null
+        // 第一次为false，因为刚开始thread为null
         boolean inEventLoop = inEventLoop();
         addTask(task); // taskQueue
         if (!inEventLoop) {
@@ -139,7 +139,10 @@ NioEventLoop extends SingleThreadEventLoop extends SingleThreadEventExecutor <br
         executor.execute(new Runnable() {
             @Override
             public void run() {
-                // 当前线程即ThreadPerTaskExecutor创建的线程
+                // Thread.currentThread() == ThreadPerTaskExecutor创建的线程
+                // 从这里我们知道，最初创建的NioEventLoop都是没有绑定线程的
+                // 是在执行任务时由ThreadPerTaskExecutor创建线程赋给thread
+                // thread有值后，下次判断inEventLoop()就可能为true了(视具体线程环境)
                 thread = Thread.currentThread();
                 if (interrupted) {
                     thread.interrupt();
