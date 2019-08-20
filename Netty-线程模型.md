@@ -65,8 +65,9 @@ protected MultithreadEventExecutorGroup(int nThreads, Executor executor, Object.
 
 `AbstractBootstrap` (main线程)
 ```java
+    // serverBootstrap.bind()
     private ChannelFuture doBind(final SocketAddress localAddress) {
-        final ChannelFuture regFuture = initAndRegister();
+        final ChannelFuture regFuture = initAndRegister(); // 接下来看这里
         final Channel channel = regFuture.channel();
         if (regFuture.cause() != null) {
             return regFuture;
@@ -86,12 +87,12 @@ protected MultithreadEventExecutorGroup(int nThreads, Executor executor, Object.
         Channel channel = null;
         try {
             channel = channelFactory.newChannel();
-            init(channel);
+            init(channel); // 接下来看这里
         } catch (Throwable t) {
             // ...
         }
 
-        ChannelFuture regFuture = config().group().register(channel);
+        ChannelFuture regFuture = config().group().register(channel); // 看完init看这里
         if (regFuture.cause() != null) {
             if (channel.isRegistered()) {
                 channel.close();
