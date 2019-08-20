@@ -140,7 +140,7 @@ public interface Channel extends AttributeMap, Comparable<Channel> {
         return this;
     }
 ```
-`ServerBootstrapAcceptor`
+`AbstractChannel`
 ```java
     AbstractChannel.this.eventLoop = eventLoop;
 
