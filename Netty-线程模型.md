@@ -29,9 +29,7 @@ RocketMQ `NettyRemotingServer`
                     @Override
                     public void initChannel(SocketChannel ch) throws Exception {
                         ch.pipeline()
-                            // worker2
-                            // defaultEventExecutorGroup用于执行pipeline里的channelHandlers
-                            // 如果没有设置defaultEventExecutorGroup，则用workerGroup执行
+                            // DefaultEventExecutorGroup: optionalGroup (相当于netty提供的业务线程池)
                             .addLast(defaultEventExecutorGroup, HANDSHAKE_HANDLER_NAME,
                                 new HandshakeHandler(TlsSystemConfig.tlsMode))
                             .addLast(defaultEventExecutorGroup,
@@ -46,7 +44,7 @@ RocketMQ `NettyRemotingServer`
                 });
 ```
 
-boss,worker,worker2实质都用的是 `MultithreadEventExecutorGroup`, 其维护的nThreads个executor都是`ThreadPerTaskExecutor`
+bossGroup,workerGroup,optionalGroup实质都用的是 `MultithreadEventExecutorGroup`, 其维护的nThreads个executor都是`ThreadPerTaskExecutor`
 ```java
 protected MultithreadEventExecutorGroup(int nThreads, Executor executor, Object... args) {
     if (nThreads <= 0) {
