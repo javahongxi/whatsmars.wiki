@@ -552,7 +552,7 @@ protected MultithreadEventExecutorGroup(int nThreads, Executor executor, Object.
     @Override
     public ChannelFuture register(final ChannelPromise promise) {
         ObjectUtil.checkNotNull(promise, "promise");
-        promise.channel().unsafe().register(this, promise);
+        promise.channel().unsafe().register(this, promise); // 接下来看这里
         return promise;
     }
 ```
@@ -570,7 +570,7 @@ protected MultithreadEventExecutorGroup(int nThreads, Executor executor, Object.
                     eventLoop.execute(new Runnable() {
                         @Override
                         public void run() {
-                            register0(promise);
+                            register0(promise); // 接下来看这里
                         }
                     });
                 } catch (Throwable t) {
@@ -587,7 +587,7 @@ protected MultithreadEventExecutorGroup(int nThreads, Executor executor, Object.
                     return;
                 }
                 boolean firstRegistration = neverRegistered;
-                doRegister();
+                doRegister(); // 接下来看这里
                 neverRegistered = false;
                 registered = true;
 
@@ -626,7 +626,7 @@ protected MultithreadEventExecutorGroup(int nThreads, Executor executor, Object.
         boolean selected = false;
         for (;;) {
             try {
-                selectionKey = javaChannel().register(eventLoop().unwrappedSelector(), 0, this);
+                selectionKey = javaChannel().register(eventLoop().unwrappedSelector(), 0, this); // 终于见到你
                 return;
             } catch (CancelledKeyException e) {
                 if (!selected) {
