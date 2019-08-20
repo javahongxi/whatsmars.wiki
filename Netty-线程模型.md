@@ -115,6 +115,8 @@ NioEventLoop extends SingleThreadEventLoop extends SingleThreadEventExecutor <br
             throw new NullPointerException("task");
         }
 
+        // this.thread == Thread.currentThread()
+        // 第一次为false，以为刚开始thread为null
         boolean inEventLoop = inEventLoop();
         addTask(task); // taskQueue
         if (!inEventLoop) {
