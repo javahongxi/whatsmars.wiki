@@ -102,8 +102,8 @@ protected MultithreadEventExecutorGroup(int nThreads, Executor executor, Object.
         });
     }
 ```
-NioEventLoop extends SingleThreadEventLoop extends SingleThreadEventExecutor <br>
-`SingleThreadEventExecutor` implements Executor
+
+`SingleThreadEventExecutor`
 ```java
     private final Queue<Runnable> taskQueue;
 
