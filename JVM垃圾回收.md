@@ -67,6 +67,7 @@ JVM参数配置:
 -XX:[+ |-]UseParallelOldGC:使用Parallel scavenge + Parallel Old组合.
 
  
+如下资料摘抄自网络：
 
 1) Minor GC:适用于新生代,当新的对象在新生代中无法满足时,将触发一次Minor GC;Minor GC在整个JVM周期中,执行较为频繁.(From或者to两个交换区中alive的那个满时会触发minor GC，如果一个对象过大超过了-XX:PretenureSizeThreshold将会直接在旧生带分配。)
 
