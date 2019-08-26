@@ -66,7 +66,7 @@ JVM参数配置:
 
 -XX:[+ |-]UseParallelOldGC:使用Parallel scavenge + Parallel Old组合.
 
- 
+<br> <br> <br>
 如下资料摘抄自网络：
 
 1) Minor GC:适用于新生代,当新的对象在新生代中无法满足时,将触发一次Minor GC;Minor GC在整个JVM周期中,执行较为频繁.(From或者to两个交换区中alive的那个满时会触发minor GC，如果一个对象过大超过了-XX:PretenureSizeThreshold将会直接在旧生带分配。)
@@ -88,7 +88,8 @@ GC，即就是Java垃圾回收机制。目前主流的JVM（HotSpot）采用的�
 
 要了解GC的触发条件，就要先对 JVM的内存结构有一定的了解。我们通常所说的GC主要是针对运行的数据区的。作为程序员要关注的区域主要有5块，分别是方法区(Method Area)，Java栈(Java stack)，本地方法栈(Native Method Stack)，堆(Heap)，程序计数器(Program Counter Register)。实际jvm在管理内存的时候，比这个分的更细致，只不过做应用程序开发，我们只需要关注这5块就可以了。
 
-打开百度App，看更多图片
+![img](https://github.com/javahongxi/static/blob/master/jvm_04.jpeg)
+
 堆(Heap)，是Jvm管理的内存中最大的一块。程序的主要数据也都是存放在堆内存中的，这一块区域被所有的线程所共享，通常出现线程安全问题的一般都是这个区域的数据出现的问题。
 
 方法区(Method Area),与Heap一样，也是各个线程共享的内存域，这块区域主要是用来存储类加载器加载的类信息，常量，静态变量，通俗的讲就是编译后的class文件信息。
@@ -100,7 +101,7 @@ Jvm栈，与程序计数器一样，它是每个线程私有的，它的生命�
 程序计数器，个人感觉的他就是为多线程准备的，程序计数器是每个线程独有的，所以是线程安全的。它主要用于记录每个线程的执行情况。
 
 通常我们所说的gc主要是针对java heap这块区域的。下面来了解一下heap区。
-
+![img](https://github.com/javahongxi/static/blob/master/jvm_05.jpeg)
 
 从图中我们可以看出jvm heap区域是分代的，分为年轻代，老年代和持久代。 JVM的堆区对象分配的一般规则：
 
@@ -156,3 +157,5 @@ Parallel Scavenge收集器
 CMS(Concurrent Mark Sweep)收集器
 G1(Garbage First)收集器(从JDK1.7 Update 14之后的HotSpot虚拟机正式提供了商用的G1收集器)
 关于垃圾回收器的使用，这里也有一个组合建议共大家参考：
+
+![img](https://github.com/javahongxi/static/blob/master/jvm_06.jpeg)
