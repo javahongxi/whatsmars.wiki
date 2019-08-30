@@ -4,6 +4,7 @@
 - [亿级流量网站架构核心技术作者](http://kaitao.hongxi.org)
 
 ### 技术书籍
+- [《Java并发编程之美》](https://e.jd.com/30443530.html)
 - [《RocketMQ技术内幕：RocketMQ架构设计与实现原理》](https://e.jd.com/30446645.html)
 - [《Apache Kafka 源码剖析》](https://e.jd.com/30352947.html)
 - [《高可用可伸缩微服务架构：基于 Dubbo、Spring Cloud 和 Service Mesh》](https://item.jd.com/12585284.html)
