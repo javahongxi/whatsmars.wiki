@@ -1,4 +1,10 @@
-本文转载自http://shift-alt-ctrl.iteye.com/blog/1842714
+### 本文内容
+- JVM内存划分
+- 垃圾回收
+- 类加载过程
+- 类加载器
+- JVM参数
+- JVM工具
 
 一.对象查找
 
@@ -159,3 +165,5 @@ G1(Garbage First)收集器(从JDK1.7 Update 14之后的HotSpot虚拟机正式提
 关于垃圾回收器的使用，这里也有一个组合建议共大家参考：
 
 ![img](https://github.com/javahongxi/static/blob/master/jvm_06.jpeg)
+
+![img](https://github.com/javahongxi/static/blob/master/jvm_07.png)
