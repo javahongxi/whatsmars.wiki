@@ -166,8 +166,6 @@ G1(Garbage First)收集器(从JDK1.7 Update 14之后的HotSpot虚拟机正式提
 
 ![img](https://github.com/javahongxi/static/blob/master/jvm_06.jpeg)
 
-![img](https://github.com/javahongxi/static/blob/master/jvm_07.png)
-
 jvm为每个新创建的线程都分配一个堆栈。堆栈以帧为单位保存线程的状态。jvm对堆栈只进行两种操作：以帧为单位的压栈和出栈操作。
 
 栈帧(Stack Frame)是用于支持虚拟机进行方法调用和方法执行的数据结构，它是虚拟机运行时数据区的虚拟机栈(Virtual Machine Stack)的栈元素。栈帧存储了方法的局部变量表，操作数栈，动态连接和方法返回地址等信息。第一个方法从调用开始到执行完成，就对应着一个栈帧在虚拟机栈中从入栈到出栈的过程。
