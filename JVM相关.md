@@ -1,10 +1,12 @@
-### 本文内容
+## 本文内容
 - JVM内存划分
 - 垃圾回收
 - 类加载过程
 - 类加载器
 - JVM参数
 - JVM工具
+
+### 垃圾回收
 
 一.对象查找
 
@@ -166,6 +168,7 @@ G1(Garbage First)收集器(从JDK1.7 Update 14之后的HotSpot虚拟机正式提
 
 ![img](https://github.com/javahongxi/static/blob/master/jvm_06.jpeg)
 
+### JVM内存划分
 jvm为每个新创建的线程都分配一个堆栈。堆栈以帧为单位保存线程的状态。jvm对堆栈只进行两种操作：以帧为单位的压栈和出栈操作。
 
 栈帧(Stack Frame)是用于支持虚拟机进行方法调用和方法执行的数据结构，它是虚拟机运行时数据区的虚拟机栈(Virtual Machine Stack)的栈元素。栈帧存储了方法的局部变量表，操作数栈，动态连接和方法返回地址等信息。第一个方法从调用开始到执行完成，就对应着一个栈帧在虚拟机栈中从入栈到出栈的过程。
@@ -175,4 +178,5 @@ jvm为每个新创建的线程都分配一个堆栈。堆栈以帧为单位保�
 一个线程中的方法调用链可能会很长，很多方法都同时处理执行状态。对于执行引擎来讲，活动线程中，只有虚拟机栈顶的栈帧才是有效的，称为当前栈帧 (Current Stack Frame)，这个栈帧所关联的方法称为当前方法(Current Method)。执行引用所运行的所有字节码指令都只针对当前栈帧进行操作。栈帧的概念结构如下图所示：
 ![img](https://github.com/javahongxi/static/blob/master/jvm_08.png)
 
-A a = new A(); 在栈、堆、方法区是怎么存储的
+### Class实例在堆中还是方法区中
+https://www.cnblogs.com/xy-nb/p/6773051.html
