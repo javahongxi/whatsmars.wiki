@@ -52,7 +52,10 @@
 * [[RocketMQ vs. kafka]]
 * [[RocketMQ 源码导读]]
 
-**Dubbo源码导读** 🔥
+**kafka深入研究** 🔥
+* [[kafka 最佳实践]]
+
+**Dubbo源码导读**
 * [[Dubbo SPI]]
 * [[Dubbo 自适应拓展机制]]
 * [[Dubbo 服务导出]]
