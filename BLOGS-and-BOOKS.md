@@ -14,10 +14,13 @@
 - [《Netty权威指南》](http://e.jd.com/30186249.html)
 - [《亿级流量网站架构核心技术》](https://book.douban.com/subject/26999243/)
 - [《SpringBoot揭秘》](http://e.jd.com/30229176.html)
+- [《深入理解Elasticsearch》]（https://e.jd.com/30357718.html）
 
 ### 视频教程
 - [Java读源码之Netty深入剖析](https://coding.imooc.com/learn/list/230.html)
 - [IntelliJ IDEA 神器神器使用技巧](https://www.imooc.com/learn/924)
+- [Elastic Stack 从入门到实践](https://coding.imooc.com/learn/list/181.html)
+- [Google资深工程师深度讲解Go语言](https://coding.imooc.com/learn/list/180.html)
 
 ### IDEA
 ```
