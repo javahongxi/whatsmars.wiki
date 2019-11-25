@@ -52,7 +52,7 @@
 * [[RocketMQ vs. kafka]]
 * [[RocketMQ 源码导读]]
 
-**kafka深入研究**
+**kafka深入研究** 🔥
 * [[kafka 最佳实践]]
 
 **Dubbo源码导读** 🔥
