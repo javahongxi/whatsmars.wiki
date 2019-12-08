@@ -1,6 +1,6 @@
 **首页**
 * [[HOME]]
-* [[JAVA HISTORY]]
+* [[HISTORY]]
 * [[BOOKS]]
 
 **Java核心技术** 🔥
