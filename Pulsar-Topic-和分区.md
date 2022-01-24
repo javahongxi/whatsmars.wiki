@@ -30,7 +30,7 @@ Pulsar 的 Topic 分为 Partitioned Topic 和 Non-Partitioned Topic 两类，Non
 
 ![](https://main.qcloudimg.com/raw/8fa46c108d316e3cc3bf299b0be7e775.svg)
 
-**物理分区：**计算与存储耦合，容错需要拷贝物理分区，扩容需要迁移物理分区来达到负载均衡。
+**物理分区**：计算与存储耦合，容错需要拷贝物理分区，扩容需要迁移物理分区来达到负载均衡。
 
 **逻辑分区**：物理“分片”，计算层与存储层隔离，这种结构使得 Apache Pulsar 具备以下优点。
 
