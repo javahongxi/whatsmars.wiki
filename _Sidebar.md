@@ -3,7 +3,7 @@
 * [[HISTORY]]
 * [[BOOKS]]
 
-**Java核心技术** 🔥
+**Java核心技术**
 * [[JUC JMM与线程安全]]
 * [[JUC 指令重排与内存屏障]]
 * [[JUC Java内存模型FAQ]]
@@ -43,19 +43,24 @@
 * [[JVM相关]]
 * [[设计模式典型案例]]
 
-**Netty** 🔥
+**Netty**
 * [[Netty 线程模型]]
 * [[Java读源码之Netty深入剖析]]
 
-**RocketMQ深入研究** 🔥
+**RocketMQ深入研究**
 * [[RocketMQ 吐血总结]]
 * [[RocketMQ vs. kafka]]
 * [[RocketMQ 源码导读]]
 
-**kafka深入研究** 🔥
+**kafka深入研究**
 * [[kafka 最佳实践]]
 
-**Dubbo源码导读** 🔥
+**Pulsar深入研究**
+* [[Pulsar Topic 和分区]]
+* [[消息存储原理与ID规则]]
+* [[消息副本与存储机制]]
+
+**Dubbo源码导读**
 * [[Dubbo SPI]]
 * [[Dubbo 自适应拓展机制]]
 * [[Dubbo 服务导出]]
